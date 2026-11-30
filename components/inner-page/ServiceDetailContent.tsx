@@ -348,7 +348,7 @@ export default function ServiceDetailContent({
               <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
                 <MStripes className="shrink-0" />
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-950">
-                  Why Choose Btech BMW Service?
+                  Why Choose Btech BMW Service ?
                 </h2>
               </div>
               <div className="w-14 h-1 bg-[#e31e24] mx-auto mt-3 rounded-full" />
