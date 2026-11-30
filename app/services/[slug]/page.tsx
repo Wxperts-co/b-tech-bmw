@@ -6,7 +6,35 @@ import ServiceDetailContent, {
   type ServiceItem,
 } from "@/components/inner-page/ServiceDetailContent";
 import servicesData from "@/data/services.json";
+import JsonLd from "@/components/common/JsonLd";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getServiceSchema,
+} from "@/lib/schema";
 import { buildPageMetadata, SERVICE_SEO } from "@/lib/seo";
+
+const serviceFaqs = [
+  {
+    question: "How often should I service my BMW?",
+    answer:
+      "Service intervals vary according to model, mileage, operating conditions and manufacturer recommendations.",
+  },
+  {
+    question: "Can you perform major BMW engine repairs?",
+    answer:
+      "Yes. Our engine services include extensive mechanical repairs and complete overhauls when necessary.",
+  },
+  {
+    question: "Do you use OEM BMW parts?",
+    answer:
+      "We prioritize OEM and high-quality replacement parts appropriate to the repair.",
+  },
+  {
+    question: "Can I book an appointment for a check engine light?",
+    answer: "Yes. Contact us to arrange a diagnostic assessment.",
+  },
+];
 
 const services = servicesData as ServiceItem[];
 
@@ -54,6 +82,21 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          getServiceSchema({
+            name: service.title,
+            description: service.heroDescription,
+            path: `/services/${service.slug}`,
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+          getFaqSchema(serviceFaqs),
+        ]}
+      />
       <Header />
       <main>
         <ServiceDetailContent service={service} allServices={services} />

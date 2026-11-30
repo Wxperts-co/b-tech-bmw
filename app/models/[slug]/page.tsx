@@ -6,7 +6,27 @@ import BmwModelDetailContent, {
   type BmwModelItem,
 } from "@/components/inner-page/BmwModelDetailContent";
 import modelsData from "@/data/models.json";
+import JsonLd from "@/components/common/JsonLd";
+import { getBreadcrumbSchema, getFaqSchema } from "@/lib/schema";
 import { buildPageMetadata, MODEL_SEO } from "@/lib/seo";
+
+const modelFaqs = [
+  {
+    question: "Do you service older BMW models?",
+    answer:
+      "Yes. Our experience includes the BMW 2002 and numerous earlier BMW generations.",
+  },
+  {
+    question: "Do you work on BMW M performance vehicles?",
+    answer:
+      "Yes. We provide maintenance, diagnostics and mechanical repairs for M Series vehicles.",
+  },
+  {
+    question: "Can you service a BMW model not listed here?",
+    answer:
+      "Contact us with your vehicle's model, year and service requirements to confirm availability.",
+  },
+];
 
 const models = modelsData as BmwModelItem[];
 
@@ -54,6 +74,16 @@ export default async function BmwModelDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "BMW Models", path: "/models" },
+            { name: model.title, path: `/models/${model.slug}` },
+          ]),
+          getFaqSchema(modelFaqs),
+        ]}
+      />
       <Header />
       <main>
         <BmwModelDetailContent model={model} allModels={models} />

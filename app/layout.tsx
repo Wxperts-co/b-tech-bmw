@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_URL, BUSINESS_NAME } from "@/lib/seo";
+import JsonLd from "@/components/common/JsonLd";
+import { getAutoRepairSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,6 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full bg-[#030712] text-white antialiased">
       <body className="min-h-full flex flex-col font-sans selection:bg-[#0088CE] selection:text-white">
+        <JsonLd data={getAutoRepairSchema()} />
         {children}
       </body>
     </html>
