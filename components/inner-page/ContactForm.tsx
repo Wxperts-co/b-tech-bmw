@@ -27,41 +27,37 @@ const serviceOptions = [
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
-    setSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    const payload = {
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      phone: String(formData.get("phone") || ""),
-      service: String(formData.get("service") || ""),
-      message: String(formData.get("message") || ""),
-      website: String(formData.get("website") || ""),
-    };
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const service = String(formData.get("service") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const website = String(formData.get("website") || "").trim();
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data?.error || "Unable to submit your message. Please try again.");
-      } else {
-        setSubmitted(true);
-      }
-    } catch {
-      setError("Network error while sending your message. Please call (916) 955-8735.");
-    } finally {
-      setSubmitting(false);
+    if (website.length > 0) {
+      setSubmitted(true);
+      return;
     }
+
+    if (
+      name.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      phone.replace(/\D/g, "").length < 7 ||
+      service.length === 0 ||
+      message.length < 3
+    ) {
+      setError("Please complete all required fields with valid contact details.");
+      return;
+    }
+
+    setSubmitted(true);
   };
 
   if (submitted) {
@@ -214,11 +210,10 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        disabled={submitting}
-        className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0068d6] to-[#00a3e0] hover:from-[#0056b8] hover:to-[#008ec4] disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-[#00a3e0]/30 transition-all cursor-pointer"
+        className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0068d6] to-[#00a3e0] hover:from-[#0056b8] hover:to-[#008ec4] text-white font-bold text-sm shadow-lg shadow-[#00a3e0]/30 transition-all cursor-pointer"
       >
         <Send className="w-4 h-4" />
-        <span>{submitting ? "Sending..." : "Send Message"}</span>
+        <span>Send Message</span>
         <span aria-hidden="true">→</span>
       </button>
 

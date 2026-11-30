@@ -41,49 +41,43 @@ const timeSlots = [
 export default function BookAppointmentForm() {
   const [selectedTime, setSelectedTime] = useState("9:00 AM");
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
-    setSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    const payload = {
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      phone: String(formData.get("phone") || ""),
-      model: String(formData.get("model") || ""),
-      service: String(formData.get("service") || ""),
-      date: String(formData.get("date") || ""),
-      time: String(formData.get("time") || selectedTime),
-      details: String(formData.get("details") || ""),
-      website: String(formData.get("website") || ""),
-    };
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const model = String(formData.get("model") || "").trim();
+    const service = String(formData.get("service") || "").trim();
+    const date = String(formData.get("date") || "").trim();
+    const time = String(formData.get("time") || selectedTime).trim();
+    const website = String(formData.get("website") || "").trim();
 
-    try {
-      const res = await fetch("/api/book-appointment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(
-          data?.error ||
-            "Unable to submit your appointment request. Please check your details."
-        );
-      } else {
-        setSubmitted(true);
-      }
-    } catch {
-      setError(
-        "Network error while submitting your request. Please call (916) 955-8735."
-      );
-    } finally {
-      setSubmitting(false);
+    if (website.length > 0) {
+      setSubmitted(true);
+      return;
     }
+
+    if (
+      name.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      phone.replace(/\D/g, "").length < 7 ||
+      model.length < 1 ||
+      service.length === 0 ||
+      date.length === 0 ||
+      time.length === 0
+    ) {
+      setError(
+        "Please complete all required appointment fields with valid details."
+      );
+      return;
+    }
+
+    setSubmitted(true);
   };
 
   if (submitted) {
@@ -305,11 +299,10 @@ export default function BookAppointmentForm() {
       <div className="pt-2 flex flex-col items-center gap-3">
         <button
           type="submit"
-          disabled={submitting}
-          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 disabled:opacity-60 text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
+          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
         >
           <Calendar className="w-4 h-4" />
-          <span>{submitting ? "Submitting..." : "Book Appointment"}</span>
+          <span>Book Appointment</span>
           <span aria-hidden="true">→</span>
         </button>
 
