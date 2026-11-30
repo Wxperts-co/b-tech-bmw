@@ -50,7 +50,7 @@ export default function Header() {
                 width={1167}
                 height={1072}
                 priority
-                unoptimized
+                sizes="(max-width: 768px) 100px, 160px"
                 className="h-20 sm:h-24 md:h-[115px] lg:h-[135px] xl:h-[148px] w-auto object-contain object-left"
               />
             </div>

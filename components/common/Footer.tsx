@@ -91,7 +91,8 @@ export default function Footer() {
             src="/images/footer-bg.jpg"
             alt=""
             fill
-            unoptimized
+            sizes="100vw"
+            loading="lazy"
             className="object-cover object-center w-full h-full"
           />
           {/* Left-to-Right Dark Overlay */}
@@ -123,7 +124,8 @@ export default function Footer() {
                   alt="Btech BMW Service Shield"
                   width={1167}
                   height={1072}
-                  unoptimized
+                  sizes="120px"
+                  loading="lazy"
                   className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.9)]"
                 />
               </div>
@@ -314,7 +316,8 @@ export default function Footer() {
                   alt="WXPERTS"
                   width={120}
                   height={48}
-                  unoptimized
+                  sizes="120px"
+                  loading="lazy"
                   className="h-7 w-auto object-contain"
                 />
               </a>
@@ -335,7 +338,8 @@ export default function Footer() {
                   alt="Facebook"
                   width={28}
                   height={28}
-                  unoptimized
+                  sizes="28px"
+                  loading="lazy"
                   className="w-full h-full object-contain"
                 />
               </a>
@@ -351,7 +355,8 @@ export default function Footer() {
                   alt="Instagram"
                   width={28}
                   height={28}
-                  unoptimized
+                  sizes="28px"
+                  loading="lazy"
                   className="w-full h-full object-contain"
                 />
               </Link>
@@ -367,7 +372,8 @@ export default function Footer() {
                   alt="YouTube"
                   width={28}
                   height={28}
-                  unoptimized
+                  sizes="28px"
+                  loading="lazy"
                   className="w-full h-full object-contain"
                 />
               </Link>

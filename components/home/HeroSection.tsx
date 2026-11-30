@@ -123,9 +123,10 @@ export default function HeroSection() {
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
 
-  // Guarantee ONLY the active viewport background video plays (mobile vs desktop) for smooth performance
+  // Guarantee ONLY the active viewport background video plays (mobile vs desktop) and respect prefers-reduced-motion
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncVideos = () => {
       const isDesktop = mediaQuery.matches;
@@ -137,6 +138,10 @@ export default function HeroSection() {
       }
 
       if (activeVideo) {
+        if (reducedMotionQuery.matches) {
+          activeVideo.pause();
+          return;
+        }
         activeVideo.defaultMuted = true;
         activeVideo.muted = true;
         const promise = activeVideo.play();
@@ -254,6 +259,7 @@ export default function HeroSection() {
         <video
           ref={desktopVideoRef}
           src="/images/hero-desktop.mp4"
+          poster="/images/hero-poster.jpg"
           autoPlay
           loop
           muted
@@ -268,6 +274,7 @@ export default function HeroSection() {
         <video
           ref={mobileVideoRef}
           src="/images/mobile-hero.mp4"
+          poster="/images/hero-poster.jpg"
           autoPlay
           loop
           muted

@@ -146,7 +146,8 @@ export default function ServiceSection() {
           src="/images/service-section-bg-1.jpg"
           alt=""
           fill
-          unoptimized
+          sizes="100vw"
+          loading="lazy"
           className="object-cover object-center w-full h-full"
         />
       </div>
@@ -162,7 +163,8 @@ export default function ServiceSection() {
               alt="Btech BMW Service Shield"
               width={1167}
               height={1072}
-              unoptimized
+              sizes="120px"
+              loading="lazy"
               className="h-24 xl:h-28 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.95)]"
             />
           </div>
@@ -248,7 +250,8 @@ export default function ServiceSection() {
                       alt={card.title}
                       width={480}
                       height={360}
-                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      loading="lazy"
                       className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                     />
                     {/* Subtle Dark Obsidian Edge Fade */}
