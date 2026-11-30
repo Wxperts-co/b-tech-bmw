@@ -192,7 +192,7 @@ export default function Header() {
                 </div>
 
                 <Link
-                  href="/models/bmw-m-series"
+                  href="/models"
                   className={
                     isModels
                       ? "relative px-4 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-[#00c8ff] font-bold shadow-[0_0_15px_rgba(0,200,255,0.25)] flex items-center gap-1.5 transition-all"
@@ -316,7 +316,7 @@ export default function Header() {
                 Services
               </Link>
               <Link
-                href="/models/bmw-m-series"
+                href="/models"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`${isModels ? "text-[#00c8ff] font-semibold" : "text-white hover:text-[#00c8ff]"} px-2 py-1.5 rounded hover:bg-white/5`}
               >

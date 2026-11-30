@@ -130,7 +130,7 @@ export default function BmwModelDetailContent({
         title="Every BMW Generation. Specialized Automotive Care."
         description="From Timeless Classics to Modern Performance Machines"
         items={[
-          { label: "BMW Models", href: "/models/bmw-m-series" },
+          { label: "BMW Models", href: "/models" },
           { label: model.title },
         ]}
       />

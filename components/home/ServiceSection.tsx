@@ -292,7 +292,7 @@ export default function ServiceSection() {
         {/* Section CTA */}
         <div className="mt-8 sm:mt-10 text-center">
           <Link
-            href="/services/oil-change-routine-maintenance"
+            href="/services"
             className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0055d4] via-[#0077ff] to-[#00b4ff] text-white text-sm font-bold tracking-wide border border-sky-300/40 shadow-[0_0_25px_rgba(0,140,255,0.5)] hover:brightness-110 transition-all"
           >
             <span>View All BMW Services</span>

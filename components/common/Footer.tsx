@@ -34,8 +34,8 @@ const footerServices = [
 const quickLinks = [
   { label: "Home", href: "/", hasDropdown: false },
   { label: "About Us", href: "/about-us", hasDropdown: false },
-  { label: "Services", href: "/services/oil-change-routine-maintenance", hasDropdown: true },
-  { label: "BMW Models", href: "/models/bmw-m-series", hasDropdown: false },
+  { label: "Services", href: "/services", hasDropdown: true },
+  { label: "BMW Models", href: "/models", hasDropdown: false },
   { label: "Service Area", href: "/service-area", hasDropdown: false },
   { label: "Gallery", href: "/gallery", hasDropdown: false },
   { label: "Contact Us", href: "/contact-us", hasDropdown: false },
@@ -269,7 +269,7 @@ export default function Footer() {
                 <a
                   href="https://www.wxperts.co/website-development.php"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="hover:text-[#00c8ff] transition-colors font-medium"
                 >
                   Website Development
@@ -278,7 +278,7 @@ export default function Footer() {
                 <a
                   href="https://www.wxperts.co/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="hover:text-[#00c8ff] transition-colors font-medium"
                 >
                   Hosting
@@ -287,7 +287,7 @@ export default function Footer() {
                 <a
                   href="https://www.wxperts.co/search-engine-optimization.php"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="hover:text-[#00c8ff] transition-colors font-medium"
                 >
                   SEO
@@ -296,7 +296,7 @@ export default function Footer() {
                 <a
                   href="https://www.wxperts.co/digital-marketing.php"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="hover:text-[#00c8ff] transition-colors font-medium"
                 >
                   Digital Marketing
@@ -306,7 +306,7 @@ export default function Footer() {
               <a
                 href="https://www.wxperts.co/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-white/[0.06] border border-white/15 hover:border-[#00c8ff] transition-all shadow-sm"
               >
                 <Image
@@ -340,9 +340,10 @@ export default function Footer() {
                 />
               </a>
 
+              {/* TODO: Add real Instagram URL when supplied by owner */}
               <Link
                 href="#"
-                aria-label="Instagram"
+                aria-label="Instagram (link coming soon)"
                 className="w-9 h-9 rounded-full bg-white/10 border border-white/25 hover:border-[#00c8ff] hover:scale-110 flex items-center justify-center transition-all p-1.5"
               >
                 <Image
@@ -355,9 +356,10 @@ export default function Footer() {
                 />
               </Link>
 
+              {/* TODO: Add real YouTube URL when supplied by owner */}
               <Link
                 href="#"
-                aria-label="YouTube"
+                aria-label="YouTube (link coming soon)"
                 className="w-9 h-9 rounded-full bg-white/10 border border-white/25 hover:border-[#00c8ff] hover:scale-110 flex items-center justify-center transition-all p-1.5"
               >
                 <Image

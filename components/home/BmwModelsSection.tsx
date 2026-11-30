@@ -127,7 +127,7 @@ export default function BmwModelsSection() {
         {/* Section CTA */}
         <div className="mt-10 sm:mt-12 text-center">
           <Link
-            href="/models/bmw-m-series"
+            href="/models"
             className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0052b4] to-[#0088CE] hover:brightness-110 text-white text-sm font-bold shadow-lg transition-all"
           >
             <span>Find Your BMW Model</span>

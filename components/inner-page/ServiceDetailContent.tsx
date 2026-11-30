@@ -133,7 +133,7 @@ export default function ServiceDetailContent({
         title={service.title}
         description={service.heroDescription}
         items={[
-          { label: "Services", href: "/#services" },
+          { label: "Services", href: "/services" },
           { label: service.title },
         ]}
       />
@@ -203,7 +203,7 @@ export default function ServiceDetailContent({
                     Our BMW experts are here to guide you.
                   </p>
                   <Link
-                    href="/#schedule"
+                    href="/contact-us"
                     className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#0078d4] to-[#00a3e0] hover:from-[#0066b2] hover:to-[#008ec4] text-white font-bold text-xs shadow-md transition-all"
                   >
                     <span>Contact Us</span>
@@ -404,8 +404,21 @@ export default function ServiceDetailContent({
                   requirements.
                 </p>
                 <p>
-                  Whether you need an oil change or a complete engine overhaul,
-                  our Sacramento workshop offers the expertise necessary to
+                  Whether you need an{" "}
+                  <Link
+                    href="/services/oil-change-routine-maintenance"
+                    className="text-inherit hover:underline"
+                  >
+                    oil change
+                  </Link>{" "}
+                  or a{" "}
+                  <Link
+                    href="/services/engine-repair-overhaul"
+                    className="text-inherit hover:underline"
+                  >
+                    complete engine overhaul
+                  </Link>
+                  , our Sacramento workshop offers the expertise necessary to
                   investigate and address your BMW&apos;s concerns.
                 </p>
               </div>
