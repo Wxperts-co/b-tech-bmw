@@ -94,7 +94,9 @@ export default async function ServiceDetailPage({
             { name: "Services", path: "/services" },
             { name: service.title, path: `/services/${service.slug}` },
           ]),
-          getFaqSchema(serviceFaqs),
+          getFaqSchema(
+            service.faqs && service.faqs.length > 0 ? service.faqs : serviceFaqs
+          ),
         ]}
       />
       <Header />

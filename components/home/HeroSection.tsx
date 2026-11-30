@@ -317,7 +317,7 @@ export default function HeroSection() {
               </svg>
             </div>
             <div className="text-[11px] sm:text-xs md:text-sm font-medium text-gray-200 leading-snug whitespace-nowrap sm:whitespace-normal">
-              Certified
+              Experienced
               <br />
               <span className="text-white font-semibold">BMW Technicians</span>
             </div>

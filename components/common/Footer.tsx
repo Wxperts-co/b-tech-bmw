@@ -60,7 +60,7 @@ export default function Footer() {
               SACRAMENTO&apos;S TRUSTED BMW SPECIALISTS
             </p>
             <h3 className="text-xl sm:text-2xl lg:text-3xl font-black italic text-white leading-tight drop-shadow">
-              Ready for Dealership-Level BMW Care?
+              Ready for Specialist BMW Care?
             </h3>
           </div>
 
@@ -134,9 +134,9 @@ export default function Footer() {
               
 
               <p className="mt-4 text-xs sm:text-[13px] text-gray-200 leading-relaxed max-w-xs drop-shadow">
-                30+ years of specialized BMW care. California BAR Certified
-                shop trusted by clients from Sacramento, the Bay Area, Arizona,
-                and Oregon.
+                30+ years of specialized BMW care. California Bureau of
+                Automotive Repair (BAR) Certified shop trusted by clients from
+                Sacramento, the Bay Area, Arizona, and Oregon.
               </p>
             </div>
 
@@ -263,7 +263,7 @@ export default function Footer() {
           <div className="pt-5 border-t border-white/15 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-gray-200">
             {/* Left: Copyright & Business Name */}
             <p className="text-center lg:text-left font-medium text-white">
-              &copy; 2026 <span className="font-bold text-[#00c8ff]">B Tech BMW Service</span>. All rights reserved.
+              &copy; 2026 <span className="font-bold text-[#00c8ff]">Btech BMW Service</span>. All rights reserved.
             </p>
 
             {/* Center: Redesigned WXPERTS Services & Agency Badge */}

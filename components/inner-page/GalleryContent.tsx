@@ -136,7 +136,7 @@ export default function GalleryContent() {
               <ShieldCheck className="w-7 h-7 text-[#0070c0] shrink-0" />
               <div>
                 <p className="text-sm font-extrabold text-gray-950">
-                  California BAR Certified
+                  California Bureau of Automotive Repair (BAR) Certified
                 </p>
                 <p className="text-xs text-gray-600">Trusted Sacramento Shop</p>
               </div>
@@ -148,7 +148,7 @@ export default function GalleryContent() {
                 <p className="text-sm font-extrabold text-gray-950">
                   OEM-Quality Parts
                 </p>
-                <p className="text-xs text-gray-600">Factory-Level Tooling</p>
+                <p className="text-xs text-gray-600">BMW-Specific Diagnostic Tooling</p>
               </div>
             </div>
 

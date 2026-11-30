@@ -150,7 +150,7 @@ export default function BookAppointmentContent() {
               <Wrench className="w-8 h-8 text-[#00c8ff] shrink-0" strokeWidth={1.75} />
               <div>
                 <p className="text-sm font-extrabold leading-tight">
-                  Dealer-Level
+                  BMW-Focused
                 </p>
                 <p className="text-sm font-extrabold leading-tight">Service</p>
               </div>

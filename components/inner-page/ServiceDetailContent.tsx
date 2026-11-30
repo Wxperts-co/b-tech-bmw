@@ -27,6 +27,11 @@ export interface ServiceBenefit {
   title: string;
 }
 
+export interface ServiceFaq {
+  question: string;
+  answer: string;
+}
+
 export interface ServiceItem {
   slug: string;
   title: string;
@@ -44,6 +49,7 @@ export interface ServiceItem {
   scheduleDescription: string;
   secondaryImageAlt?: string;
   ctaSubtitle: string;
+  faqs?: ServiceFaq[];
 }
 
 const serviceFaqs = [
@@ -310,6 +316,7 @@ export default function ServiceDetailContent({
               </div>
 
               {/* "When to Schedule" Split Card */}
+              {/* TODO: Owner to confirm oil-change interval (5,000–7,500 miles, up to 10,000) vs BMW condition-based service */}
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-12 md:min-h-[360px] lg:min-h-[400px] shadow-sm items-stretch">
                 <div className="md:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
                   <MStripes className="mb-2.5" />
@@ -449,7 +456,7 @@ export default function ServiceDetailContent({
             </div>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {serviceFaqs.map((faq) => (
+              {(service.faqs && service.faqs.length > 0 ? service.faqs : serviceFaqs).map((faq) => (
                 <div
                   key={faq.question}
                   className="bg-[#f8fafc] rounded-xl p-6 border border-gray-200/80 shadow-sm"
