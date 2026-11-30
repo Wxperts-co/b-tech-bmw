@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Calendar,
   Car,
@@ -40,10 +41,49 @@ const timeSlots = [
 export default function BookAppointmentForm() {
   const [selectedTime, setSelectedTime] = useState("9:00 AM");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+    setSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      phone: String(formData.get("phone") || ""),
+      model: String(formData.get("model") || ""),
+      service: String(formData.get("service") || ""),
+      date: String(formData.get("date") || ""),
+      time: String(formData.get("time") || selectedTime),
+      details: String(formData.get("details") || ""),
+      website: String(formData.get("website") || ""),
+    };
+
+    try {
+      const res = await fetch("/api/book-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(
+          data?.error ||
+            "Unable to submit your appointment request. Please check your details."
+        );
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setError(
+        "Network error while submitting your request. Please call (916) 955-8735."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -76,63 +116,107 @@ export default function BookAppointmentForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      {/* Honeypot anti-spam field */}
+      <div
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: "1px",
+          height: "1px",
+          opacity: 0,
+        }}
+        aria-hidden="true"
+      >
+        <label htmlFor="book-website">Website</label>
+        <input
+          id="book-website"
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="relative block">
-          <span className="sr-only">Full Name</span>
+        <div className="relative block">
+          <label htmlFor="book-name" className="sr-only">
+            Full Name
+          </label>
           <User className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="book-name"
             type="text"
             name="name"
             required
+            aria-required="true"
+            autoComplete="name"
             placeholder="Full Name *"
             className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
           />
-        </label>
+        </div>
 
-        <label className="relative block">
-          <span className="sr-only">Email Address</span>
+        <div className="relative block">
+          <label htmlFor="book-email" className="sr-only">
+            Email Address
+          </label>
           <Mail className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="book-email"
             type="email"
             name="email"
             required
+            aria-required="true"
+            autoComplete="email"
             placeholder="Email Address *"
             className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
           />
-        </label>
+        </div>
 
-        <label className="relative block">
-          <span className="sr-only">Phone Number</span>
+        <div className="relative block">
+          <label htmlFor="book-phone" className="sr-only">
+            Phone Number
+          </label>
           <Phone className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="book-phone"
             type="tel"
             name="phone"
             required
+            aria-required="true"
+            autoComplete="tel"
             placeholder="Phone Number *"
             className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
           />
-        </label>
+        </div>
 
-        <label className="relative block">
-          <span className="sr-only">BMW Model</span>
+        <div className="relative block">
+          <label htmlFor="book-model" className="sr-only">
+            BMW Model
+          </label>
           <Car className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="book-model"
             type="text"
             name="model"
             required
+            aria-required="true"
             placeholder="BMW Model (e.g., 330i, X5, M3) *"
             className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
           />
-        </label>
+        </div>
       </div>
 
       {/* Full-Width Service Needed */}
-      <label className="relative block">
-        <span className="sr-only">Service Needed</span>
+      <div className="relative block">
+        <label htmlFor="book-service" className="sr-only">
+          Service Needed
+        </label>
         <Settings className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <select
+          id="book-service"
           name="service"
           required
+          aria-required="true"
           defaultValue=""
           className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
         >
@@ -145,19 +229,24 @@ export default function BookAppointmentForm() {
             </option>
           ))}
         </select>
-      </label>
+      </div>
 
       {/* Date & Preferred Time Slots */}
       <div className="pt-2 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div className="md:col-span-5">
-          <div className="flex items-center gap-2 text-sm font-bold text-gray-900 mb-2.5">
+          <label
+            htmlFor="book-date"
+            className="flex items-center gap-2 text-sm font-bold text-gray-900 mb-2.5"
+          >
             <Calendar className="w-4 h-4 text-[#0070c0]" />
             <span>Preferred Service Date *</span>
-          </div>
+          </label>
           <input
+            id="book-date"
             type="date"
             name="date"
             required
+            aria-required="true"
             className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] px-4 py-3 text-sm text-gray-900 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
           />
         </div>
@@ -192,27 +281,45 @@ export default function BookAppointmentForm() {
       </div>
 
       {/* Additional Details */}
-      <label className="relative block pt-1">
-        <span className="sr-only">Additional Details (Optional)</span>
+      <div className="relative block pt-1">
+        <label htmlFor="book-details" className="sr-only">
+          Additional Details (Optional)
+        </label>
         <MessageSquare className="w-4 h-4 text-gray-500 absolute left-3.5 top-4 pointer-events-none" />
         <textarea
+          id="book-details"
           name="details"
           rows={3}
           placeholder="Additional Details (Optional) — Tell us more about your BMW or the issue you're experiencing..."
           className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20 resize-y"
         />
-      </label>
+      </div>
+
+      {error && (
+        <p role="alert" className="text-xs sm:text-sm font-semibold text-red-600 text-center">
+          {error}
+        </p>
+      )}
 
       {/* Red Gradient Submit CTA */}
-      <div className="pt-2 flex justify-center">
+      <div className="pt-2 flex flex-col items-center gap-3">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
+          disabled={submitting}
+          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 disabled:opacity-60 text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
         >
           <Calendar className="w-4 h-4" />
-          <span>Book Appointment</span>
+          <span>{submitting ? "Submitting..." : "Book Appointment"}</span>
           <span aria-hidden="true">→</span>
         </button>
+
+        <p className="text-xs text-gray-500 text-center">
+          By submitting, you agree to our{" "}
+          <Link href="/privacy-policy" className="underline hover:text-[#0070c0]">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </form>
   );

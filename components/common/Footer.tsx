@@ -39,6 +39,7 @@ const quickLinks = [
   { label: "Service Area", href: "/service-area", hasDropdown: false },
   { label: "Gallery", href: "/gallery", hasDropdown: false },
   { label: "Contact Us", href: "/contact-us", hasDropdown: false },
+  { label: "Privacy Policy", href: "/privacy-policy", hasDropdown: false },
 ];
 
 export default function Footer() {
