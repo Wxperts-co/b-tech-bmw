@@ -2,91 +2,120 @@
   {
     "slug": "bmw-m-series",
     "title": "BMW M Series",
-    "shortModels": "(M2, M3, M4, M5, M8)",
+    "shortModels": "M2 | M3 | M4 | M5 | M8",
     "badge": "M",
     "image": "/images/models/bmw-m-series.jpg",
-    "heroTitle": "BMW M Series Service",
-    "heroDescription": "Specialized care, performance diagnostics, and precision repairs for BMW M2, M3, M4, M5, and M8 models.",
-    "spotlightDescription": "High-performance BMW M models demand specialized expertise. We provide precision diagnostics, performance maintenance, and repairs to keep your M Series delivering the power, handling, and driving experience it's built for.",
+    "heroTitle": "BMW M Series",
+    "heroDescription": "Preserving the Engineering Behind BMW M Performance",
+    "paragraphs": [
+      "BMW M automobiles combine powerful engines, responsive transmission systems and performance-oriented suspension configurations.",
+      "These vehicles require careful attention to mechanical wear, cooling efficiency, lubrication and braking performance, particularly when driven under demanding conditions.",
+      "Our BMW M services address the specific characteristics of high-performance engines, drivetrains and chassis systems."
+    ],
     "highlights": [
-      { "iconKey": "diagnostics", "label": "Performance Diagnostics" },
-      { "iconKey": "brake", "label": "Brake & Suspension Service" },
-      { "iconKey": "engine", "label": "Engine & Turbo Service" },
-      { "iconKey": "gauge", "label": "M-Specific Calibration & Resets" },
-      { "iconKey": "transmission", "label": "Transmission & Drivetrain" },
-      { "iconKey": "shield", "label": "Routine & Preventive Maintenance" }
-    ]
+      { "iconKey": "diagnostics", "label": "Performance engine diagnostics and repair" },
+      { "iconKey": "transmission", "label": "DCT and M Steptronic transmission servicing" },
+      { "iconKey": "engine", "label": "Differential and drivetrain care" },
+      { "iconKey": "brake", "label": "Performance braking systems" },
+      { "iconKey": "gauge", "label": "Engine cooling and lubrication" },
+      { "iconKey": "shield", "label": "Adaptive suspension diagnostics" }
+    ],
+    "closingNote": "Whether your M vehicle is a daily driver or an enthusiast-owned automobile, we help maintain the engineering that makes it distinctive.",
+    "ctaLabel": "Book BMW M Series Service"
   },
   {
     "slug": "bmw-x-series",
     "title": "BMW X Series",
-    "shortModels": "(X1 - X7, XM)",
+    "shortModels": "X1 | X2 | X3 | X4 | X5 | X6 | X7 | XM",
     "badge": "X",
     "image": "/images/models/bmw-x-series.jpg",
-    "heroTitle": "BMW X Series Service",
-    "heroDescription": "Complete xDrive AWD, suspension, cooling, and scheduled maintenance for BMW X1 through X7 SUVs.",
-    "spotlightDescription": "BMW X Series SAVs combine luxury comfort with all-wheel-drive capability. Our Sacramento specialists handle xDrive transfer case service, air suspension repair, cooling systems, and heavy-duty brake maintenance.",
+    "heroTitle": "BMW X Series",
+    "heroDescription": "Specialized Care for BMW Sports Activity Vehicles",
+    "paragraphs": [
+      "BMW X Series vehicles bring together practicality, luxury and performance. Their drivetrain configurations, vehicle weight and sophisticated mechanical systems introduce distinctive service requirements.",
+      "Our approach considers the particular operating demands of these vehicles, including the requirements associated with xDrive-equipped models."
+    ],
     "highlights": [
-      { "iconKey": "transmission", "label": "xDrive & Transfer Case Service" },
-      { "iconKey": "brake", "label": "Heavy-Duty Brake Replacement" },
-      { "iconKey": "engine", "label": "Turbo & Cooling System Care" },
-      { "iconKey": "gauge", "label": "Air Suspension & Alignment" },
-      { "iconKey": "diagnostics", "label": "Full-Module Diagnostics" },
-      { "iconKey": "shield", "label": "Factory Scheduled Maintenance" }
-    ]
+      { "iconKey": "transmission", "label": "xDrive and transfer case servicing" },
+      { "iconKey": "gauge", "label": "Suspension and steering repairs" },
+      { "iconKey": "diagnostics", "label": "Air suspension diagnostics" },
+      { "iconKey": "engine", "label": "Engine and transmission maintenance" },
+      { "iconKey": "shield", "label": "Cooling system inspections" },
+      { "iconKey": "brake", "label": "Brake service and replacement" }
+    ],
+    "closingNote": "Owners of plug-in hybrid models, including the BMW XM, should contact us to confirm availability for their specific service requirements.",
+    "ctaLabel": "Schedule BMW X Series Service"
   },
   {
     "slug": "bmw-sedans",
     "title": "BMW Sedans",
-    "shortModels": "(3, 5, 7 Series)",
+    "shortModels": "BMW 3 Series | 5 Series | 7 Series",
     "badge": "sedan",
     "image": "/images/models/bmw-sedans.jpg",
-    "heroTitle": "BMW 3, 5 & 7 Series Service",
-    "heroDescription": "Dealer-level maintenance, engine care, and electronics diagnostics for BMW 3, 5, and 7 Series sedans.",
-    "spotlightDescription": "From nimble 3 Series daily drivers to flagship 7 Series executive sedans, we provide factory-level oil service, gasket and timing repairs, suspension restoration, and module diagnostics to keep your sedan refined and reliable.",
+    "heroTitle": "BMW Sedans",
+    "heroDescription": "Maintain the Balance Between Luxury and Driving Performance",
+    "paragraphs": [
+      "BMW sedans have established a reputation for combining everyday usability with engaging driving characteristics.",
+      "From the compact 3 Series to the executive 5 Series and flagship 7 Series, each model presents different engine configurations, comfort features and technological requirements.",
+      "Our experience encompasses multiple generations of BMW sedans, allowing us to evaluate concerns within the context of each vehicle's engineering."
+    ],
     "highlights": [
-      { "iconKey": "engine", "label": "Oil Leaks & Gasket Repairs" },
-      { "iconKey": "diagnostics", "label": "Check Engine & Module Scans" },
-      { "iconKey": "brake", "label": "Brake Pads, Rotors & Fluid" },
-      { "iconKey": "gauge", "label": "Control Arm & Strut Service" },
-      { "iconKey": "transmission", "label": "Transmission Fluid & Filter" },
-      { "iconKey": "shield", "label": "Condition-Based Maintenance" }
-    ]
+      { "iconKey": "shield", "label": "Factory-recommended maintenance" },
+      { "iconKey": "engine", "label": "Turbocharger-related repairs" },
+      { "iconKey": "gauge", "label": "Timing system assessments" },
+      { "iconKey": "transmission", "label": "Transmission diagnostics" },
+      { "iconKey": "diagnostics", "label": "Electrical and comfort system repairs" },
+      { "iconKey": "brake", "label": "Engine oil and coolant leak repairs" }
+    ],
+    "closingNote": "",
+    "ctaLabel": "Book BMW Sedan Service"
   },
   {
     "slug": "bmw-coupes-gran-coupes",
-    "title": "BMW Coupes & Gran Coupes",
-    "shortModels": "(2, 4, 8 & Z Series)",
+    "title": "BMW Coupes and Gran Coupes",
+    "shortModels": "BMW 2 Series | 4 Series | 6 Series | 8 Series",
     "badge": "coupe",
     "image": "/images/models/bmw-coupes.jpg",
-    "heroTitle": "BMW Coupes & Gran Coupes Service",
-    "heroDescription": "Precision chassis, drivetrain, and performance maintenance for 2, 4, 8, and Z Series BMWs.",
-    "spotlightDescription": "Designed for spirited driving and sleek grand touring, BMW Coupes and Gran Coupes rely on razor-sharp steering, tight suspension geometry, and responsive powertrains—all serviced with OEM-quality parts in our shop.",
+    "heroTitle": "BMW Coupes and Gran Coupes",
+    "heroDescription": "Focused Care for Distinctive BMW Design and Performance",
+    "paragraphs": [
+      "BMW coupes and Gran Coupes combine expressive styling with responsive automotive engineering.",
+      "Their maintenance needs can vary considerably depending on engine configuration, suspension design and drivetrain technology.",
+      "Our services address the mechanical systems responsible for their performance and everyday usability."
+    ],
     "highlights": [
-      { "iconKey": "gauge", "label": "Precision Chassis & Steering" },
-      { "iconKey": "engine", "label": "TwinPower Turbo Maintenance" },
-      { "iconKey": "brake", "label": "Sport Brake Service" },
-      { "iconKey": "diagnostics", "label": "Electrical & Sensor Diagnostics" },
-      { "iconKey": "transmission", "label": "Drivetrain & Differential Care" },
-      { "iconKey": "shield", "label": "Preventive Service Intervals" }
-    ]
+      { "iconKey": "diagnostics", "label": "Engine performance diagnostics" },
+      { "iconKey": "gauge", "label": "Suspension and steering repairs" },
+      { "iconKey": "transmission", "label": "Transmission servicing" },
+      { "iconKey": "engine", "label": "Cooling system maintenance" },
+      { "iconKey": "shield", "label": "Electrical system troubleshooting" },
+      { "iconKey": "brake", "label": "Brake and drivetrain inspections" }
+    ],
+    "closingNote": "Whether you own a compact sports coupe or a luxury Gran Coupe, we consider its individual mechanical requirements.",
+    "ctaLabel": "Schedule Coupe or Gran Coupe Service"
   },
   {
     "slug": "classic-bmws",
     "title": "Classic BMWs",
-    "shortModels": "(2002, E30, E36, E46)",
+    "shortModels": "BMW 2002 | E30 | E36 | E46 | E39 | E60",
     "badge": "classic",
     "image": "/images/models/bmw-classics.jpg",
-    "heroTitle": "Classic BMW Service & Restoration",
-    "heroDescription": "Dedicated mechanical care for heritage BMWs including 2002, E30, E36, E46, E39, and E60 models.",
-    "spotlightDescription": "With 30+ years of experience starting with a 1974 BMW 2002 restoration, our shop is trusted by classic BMW enthusiasts across Sacramento, the Bay Area, Arizona, and Oregon for mechanical sorting, VANOS rebuilds, and OEM parts sourcing.",
+    "heroTitle": "Classic BMWs",
+    "heroDescription": "Experience That Respects BMW's Automotive Heritage",
+    "paragraphs": [
+      "Classic BMWs offer a driving experience that continues to attract collectors and automotive enthusiasts.",
+      "Maintaining these vehicles often requires knowledge of mechanical systems that differ considerably from those found in contemporary automobiles.",
+      "Brian Ingram's professional journey began with a 1974 BMW 2002 restoration, making earlier BMW generations an especially meaningful part of our workshop's identity."
+    ],
     "highlights": [
-      { "iconKey": "engine", "label": "1974 2002 & Classic Tuning" },
-      { "iconKey": "transmission", "label": "Manual Gearbox & Clutch Care" },
-      { "iconKey": "gauge", "label": "VANOS & Cooling Overhauls" },
-      { "iconKey": "brake", "label": "Suspension & Subframe Sorting" },
-      { "iconKey": "diagnostics", "label": "Fueling & Ignition Diagnostics" },
-      { "iconKey": "shield", "label": "OEM-Quality Restoration Parts" }
-    ]
+      { "iconKey": "shield", "label": "Mechanical restoration-oriented repairs" },
+      { "iconKey": "engine", "label": "Engine rebuilding and overhaul" },
+      { "iconKey": "transmission", "label": "Manual transmission repairs" },
+      { "iconKey": "gauge", "label": "VANOS system servicing, where applicable" },
+      { "iconKey": "brake", "label": "Age-related component deterioration" },
+      { "iconKey": "diagnostics", "label": "OEM replacement part sourcing" }
+    ],
+    "closingNote": "",
+    "ctaLabel": "Discuss Your Classic BMW"
   }
 ]

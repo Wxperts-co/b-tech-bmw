@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import Header from "@/components/common/Header";
 import HeroSection from "@/components/home/HeroSection";
+import HeroIntroSection from "@/components/home/HeroIntroSection";
 import AboutSection from "@/components/home/AboutSection";
 import ServiceSection from "@/components/home/ServiceSection";
-import WhyChooseSection from "@/components/home/WhyChooseSection";
 import BmwModelsSection from "@/components/home/BmwModelsSection";
-import GallerySection from "@/components/home/GallerySection";
+import WhyChooseSection from "@/components/home/WhyChooseSection";
+import ServiceAreaHomeSection from "@/components/home/ServiceAreaHomeSection";
+import FaqSection from "@/components/home/FaqSection";
+import FinalCtaSection from "@/components/home/FinalCtaSection";
 import Footer from "@/components/common/Footer";
 
 export const metadata: Metadata = {
-  title: "Btech BMW Service & Repair | Sacramento BMW Specialists",
-  description:
-    "Sacramento's trusted independent BMW service & repair shop. 30+ years of BMW expertise, California BAR certified, serving Sacramento, the Bay Area, Arizona & Oregon.",
+  title: {
+    absolute:
+      "Independent BMW Repair and Service in Sacramento, CA | Btech BMW",
+  },
   alternates: {
     canonical: "/",
   },
@@ -27,20 +31,14 @@ export default function Home() {
           <HeroSection />
         </div>
 
-        {/* Pixel-Perfect About Section */}
+        <HeroIntroSection />
         <AboutSection />
-
-        {/* 3D Comprehensive BMW Services Section */}
         <ServiceSection />
-
-        {/* Why Choose Btech BMW Service Section */}
-        <WhyChooseSection />
-
-        {/* White Background BMW Models Section (Between WhyChoose & Gallery) */}
         <BmwModelsSection />
-
-        {/* Our Gallery Section (4 cards per row) */}
-        <GallerySection />
+        <WhyChooseSection />
+        <ServiceAreaHomeSection />
+        <FaqSection />
+        <FinalCtaSection />
       </main>
       <Footer />
     </div>

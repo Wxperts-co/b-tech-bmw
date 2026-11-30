@@ -3,13 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 
 interface ServiceCardItem {
   id: string;
   slug: string;
-  line1: string;
-  line2: string;
+  title: string;
+  description: string;
   image: string;
   icon: React.ReactNode;
 }
@@ -18,8 +18,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "oil",
     slug: "oil-change-routine-maintenance",
-    line1: "Oil Change &",
-    line2: "Routine Maintenance",
+    title: "Oil Changes and Routine Maintenance",
+    description:
+      "Keep essential systems functioning efficiently with model-specific maintenance, oil changes and fluid inspections.",
     image: "/images/service/oil-change.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -31,8 +32,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "engine",
     slug: "engine-repair-overhaul",
-    line1: "Engine Repair",
-    line2: "& Overhaul",
+    title: "Engine Repair and Overhaul",
+    description:
+      "Address mechanical wear, oil leaks, engine performance concerns and complex internal engine problems.",
     image: "/images/service/engine-repair.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -46,8 +48,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "transmission",
     slug: "transmission-service-repair",
-    line1: "Transmission",
-    line2: "Service & Repair",
+    title: "Transmission Service and Repair",
+    description:
+      "Restore smooth shifting and dependable power delivery through specialized transmission diagnostics and repairs.",
     image: "/images/service/transmission-service.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -59,8 +62,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "brake",
     slug: "brake-service-replacement",
-    line1: "Brake Service",
-    line2: "& Replacement",
+    title: "Brake Service and Replacement",
+    description:
+      "Maintain responsive braking with professional brake inspections, servicing and component replacement.",
     image: "/images/service/brake-service.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -73,8 +77,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "suspension",
     slug: "suspension-steering-repair",
-    line1: "Suspension &",
-    line2: "Steering Repair",
+    title: "Suspension and Steering Repair",
+    description:
+      "Preserve the handling, stability and ride quality that distinguish BMW vehicles.",
     image: "/images/service/suspension-repair.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -87,8 +92,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "diagnostics",
     slug: "bmw-diagnostics",
-    line1: "BMW",
-    line2: "Diagnostics",
+    title: "Advanced BMW Diagnostics",
+    description:
+      "Identify underlying mechanical and electronic issues through specialized diagnostic equipment.",
     image: "/images/service/bmw-diagnostics.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -101,8 +107,9 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "cooling",
     slug: "cooling-system-service",
-    line1: "Cooling System",
-    line2: "Service",
+    title: "Cooling System Service",
+    description:
+      "Protect your engine against overheating and cooling system deterioration.",
     image: "/images/service/cooling-system.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -115,40 +122,13 @@ const serviceCards: ServiceCardItem[] = [
   {
     id: "electrical",
     slug: "electrical-system-repair",
-    line1: "Electrical",
-    line2: "System Repair",
+    title: "Electrical and Exhaust System Repair",
+    description:
+      "Address electrical faults, exhaust concerns and other issues affecting vehicle operation.",
     image: "/images/service/electrical-repair.jpg",
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-      </svg>
-    ),
-  },
-  {
-    id: "exhaust",
-    slug: "exhaust-system-service",
-    line1: "Exhaust",
-    line2: "System Service",
-    image: "/images/service/exhaust-service.jpg",
-    icon: (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 14h9l3-3h6v4h-5l-3 3H3z" />
-        <path d="M21 11v4" />
-      </svg>
-    ),
-  },
-  {
-    id: "general",
-    slug: "general-repair-maintenance",
-    line1: "General Repair",
-    line2: "& Maintenance",
-    image: "/images/service/general-repair.jpg",
-    icon: (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
-        <circle cx="7" cy="17" r="2" />
-        <circle cx="17" cy="17" r="2" />
-        <path d="M9 17h6" />
       </svg>
     ),
   },
@@ -211,31 +191,35 @@ export default function ServiceSection() {
             </span>
             <br />
             <span className="bg-gradient-to-r from-[#0084ff] via-[#00bfff] to-[#38bdf8] bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(0,180,255,0.55)]">
-              Service &amp; Repair
+              Service and Repair
             </span>
           </h2>
 
-          {/* Subtitle */}
-          <p className="mt-3 max-w-2xl text-xs sm:text-sm md:text-base text-gray-200 font-medium leading-relaxed drop-shadow">
-            From routine maintenance to complex repairs, we deliver dealership-level
-            <br className="hidden sm:block" /> service with expert care and genuine-quality parts.
+          {/* Subheading */}
+          <p className="mt-3 text-sm sm:text-base md:text-lg font-bold text-[#00c8ff] tracking-wide">
+            Everything Your BMW Needs, All in One Place
+          </p>
+
+          {/* Description */}
+          <p className="mt-2 max-w-2xl text-xs sm:text-sm md:text-base text-gray-200 font-medium leading-relaxed drop-shadow">
+            From preventive maintenance to extensive mechanical work, our services are designed to support your vehicle throughout its ownership journey.
           </p>
 
           {/* Glowing Center Cyan Specular Flare Line */}
           <div className="mt-4 w-56 sm:w-80 h-[2px] bg-gradient-to-r from-transparent via-[#00d4ff] to-transparent shadow-[0_0_18px_#00d4ff]" />
         </div>
 
-        {/* 10 Luxury Dark-Chrome & BMW M-Color Cards (2 Rows of 5 on Desktop) */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 xl:gap-6">
+        {/* 8 Luxury Dark-Chrome & BMW M-Color Cards (2 Rows of 4 on Desktop) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6">
           {serviceCards.map((card, index) => (
             <Link
               key={card.id}
               href={`/services/${card.slug}`}
-              className="group relative block transition-all duration-300 hover:-translate-y-1.5 drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] hover:drop-shadow-[0_14px_34px_rgba(0,136,206,0.55)] cursor-pointer"
+              className="group relative flex flex-col transition-all duration-300 hover:-translate-y-1.5 drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] hover:drop-shadow-[0_14px_34px_rgba(0,136,206,0.55)] cursor-pointer"
             >
               {/* Metallic Chrome & M-Blue Chamfered Outer Rim */}
               <div
-                className="relative p-[1.5px] bg-gradient-to-b from-slate-300/65 via-slate-500/35 to-[#0088CE]/85 group-hover:from-white/90 group-hover:via-[#0088CE]/80 group-hover:to-[#E00000]/80 transition-all duration-300"
+                className="relative h-full p-[1.5px] bg-gradient-to-b from-slate-300/65 via-slate-500/35 to-[#0088CE]/85 group-hover:from-white/90 group-hover:via-[#0088CE]/80 group-hover:to-[#E00000]/80 transition-all duration-300"
                 style={{
                   clipPath:
                     "polygon(26px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 26px)",
@@ -243,7 +227,7 @@ export default function ServiceSection() {
               >
                 {/* Inner Dark Obsidian Carbon Card Body */}
                 <div
-                  className="relative h-full w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#0b1220] via-[#080f1c] to-[#050912]"
+                  className="relative h-full w-full flex flex-col overflow-hidden bg-gradient-to-b from-[#0b1220] via-[#080f1c] to-[#050912]"
                   style={{
                     clipPath:
                       "polygon(25px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 25px)",
@@ -258,10 +242,10 @@ export default function ServiceSection() {
                   </div>
 
                   {/* Top Clear Visible HD Service Photo */}
-                  <div className="relative w-full h-36 sm:h-40 overflow-hidden bg-black">
+                  <div className="relative w-full h-40 sm:h-44 overflow-hidden bg-black shrink-0">
                     <Image
                       src={card.image}
-                      alt={`${card.line1} ${card.line2}`}
+                      alt={card.title}
                       width={480}
                       height={360}
                       unoptimized
@@ -272,36 +256,48 @@ export default function ServiceSection() {
                   </div>
 
                   {/* Signature BMW M-Sport Tricolor Accent Line (from Shield Logo) */}
-                  <div className="relative z-20 w-full h-[2.5px] flex">
+                  <div className="relative z-20 w-full h-[2.5px] flex shrink-0">
                     <div className="flex-1 bg-[#0088CE]" />
                     <div className="flex-1 bg-[#002B7F]" />
                     <div className="flex-1 bg-[#E00000]" />
                   </div>
 
                   {/* Lower Dark Metallic Glass Info Bar */}
-                  <div className="relative z-20 flex items-center justify-between gap-2.5 px-3 sm:px-3.5 py-3 bg-gradient-to-r from-[#09111f]/95 via-[#0f1b30]/95 to-[#09111f]/95">
-                    {/* Left Icon Pod (Dark Chrome with M-Blue Hover Glow) */}
-                    <div className="w-9 h-9 shrink-0 rounded-lg bg-white/[0.06] border border-white/15 group-hover:border-[#0088CE]/80 group-hover:bg-[#0088CE]/15 text-[#00c8ff] group-hover:text-white flex items-center justify-center shadow-inner transition-all duration-300">
-                      {card.icon}
+                  <div className="relative z-20 flex-1 flex flex-col justify-between gap-3 px-4 py-4 bg-gradient-to-r from-[#09111f]/95 via-[#0f1b30]/95 to-[#09111f]/95">
+                    <div className="flex items-center justify-between gap-2.5">
+                      {/* Left Icon Pod (Dark Chrome with M-Blue Hover Glow) */}
+                      <div className="w-9 h-9 shrink-0 rounded-lg bg-white/[0.06] border border-white/15 group-hover:border-[#0088CE]/80 group-hover:bg-[#0088CE]/15 text-[#00c8ff] group-hover:text-white flex items-center justify-center shadow-inner transition-all duration-300">
+                        {card.icon}
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="flex-1 min-w-0 text-left text-sm sm:text-[15px] font-bold text-white group-hover:text-sky-200 leading-snug transition-colors">
+                        {card.title}
+                      </h3>
+
+                      {/* Right Chrome/Cyan Arrow */}
+                      <ChevronRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#00c8ff] group-hover:translate-x-1 transition-all duration-200" />
                     </div>
 
-                    {/* Center/Left Bold Metallic White Title */}
-                    <div className="flex-1 min-w-0 text-left">
-                      <p className="text-[11.5px] sm:text-[12.5px] font-bold text-white group-hover:text-sky-200 leading-tight truncate transition-colors">
-                        {card.line1}
-                      </p>
-                      <p className="text-[11.5px] sm:text-[12.5px] font-semibold text-slate-300 group-hover:text-white leading-tight truncate transition-colors">
-                        {card.line2}
-                      </p>
-                    </div>
-
-                    {/* Right Chrome/Cyan Arrow */}
-                    <ChevronRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#00c8ff] group-hover:translate-x-1 transition-all duration-200" />
+                    <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed text-left">
+                      {card.description}
+                    </p>
                   </div>
                 </div>
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Section CTA */}
+        <div className="mt-8 sm:mt-10 text-center">
+          <Link
+            href="/services/oil-change-routine-maintenance"
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0055d4] via-[#0077ff] to-[#00b4ff] text-white text-sm font-bold tracking-wide border border-sky-300/40 shadow-[0_0_25px_rgba(0,140,255,0.5)] hover:brightness-110 transition-all"
+          >
+            <span>View All BMW Services</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,13 +1,18 @@
 [
   {
     "slug": "oil-change-routine-maintenance",
-    "title": "Oil Change & Routine Maintenance",
-    "shortTitle": "Oil Change & Routine Maintenance",
+    "title": "Oil Change and Routine Maintenance",
+    "shortTitle": "Oil Change and Routine Maintenance",
     "iconKey": "oil",
     "image": "/images/service/oil-change.jpg",
     "secondaryImage": "/images/service/bmw-diagnostics.jpg",
-    "heroDescription": "Keep your BMW performing at its best with professional oil changes and scheduled maintenance.",
-    "intro": "Regular oil changes and routine maintenance are essential to keep your BMW running smoothly, efficiently, and reliably. At BTECH BMW SERVICE, we use BMW-approved synthetic oil and high-quality OEM filters to ensure optimal engine performance and long-term protection.",
+    "heroDescription": "Preventive Care for Long-Term Performance",
+    "paragraphs": [
+      "Routine maintenance helps protect essential components from unnecessary wear and supports efficient vehicle operation.",
+      "Our BMW maintenance services include engine oil and filter replacement, fluid inspections, filter servicing and scheduled maintenance assessments.",
+      "We consider your BMW's model, mileage, maintenance history and driving conditions when recommending appropriate servicing."
+    ],
+    "ctaLabel": "Book BMW Maintenance",
     "benefits": [
       { "iconKey": "gauge", "title": "Better Engine Performance" },
       { "iconKey": "shield", "title": "Longer Engine Life" },
@@ -25,17 +30,22 @@
     ],
     "scheduleTitle": "When to Schedule an Oil Change?",
     "scheduleDescription": "Most BMW models typically need an oil change every 5,000 – 7,500 miles (or up to 10,000 miles depending on driving conditions) or as recommended in your vehicle's service schedule. Regular maintenance helps preserve turbocharger health, fuel efficiency, and long-term engine reliability.",
-    "ctaSubtitle": "Schedule your oil change and routine maintenance with our BMW specialists today."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "engine-repair-overhaul",
-    "title": "Engine Repair & Overhaul",
-    "shortTitle": "Engine Repair & Overhaul",
+    "title": "Engine Repair and Overhaul",
+    "shortTitle": "Engine Repair and Overhaul",
     "iconKey": "engine",
     "image": "/images/service/engine-repair.jpg",
     "secondaryImage": "/images/service/bmw-diagnostics.jpg",
-    "heroDescription": "Precision BMW engine diagnostics, timing, gasket repairs, and complete mechanical overhauls.",
-    "intro": "From valve cover and oil pan gasket leaks to timing chain services, VANOS repairs, and full engine rebuilds, BTECH BMW SERVICE brings 30+ years of dedicated BMW mechanical expertise to every engine bay.",
+    "heroDescription": "Mechanical Solutions for Complex Engine Concerns",
+    "paragraphs": [
+      "From traditional BMW engines to contemporary turbocharged configurations, our experience covers a wide range of engine technologies.",
+      "We address concerns involving oil leaks, irregular engine operation, mechanical wear, reduced performance and internal component deterioration.",
+      "Our capabilities extend to extensive engine repairs and complete overhauls when appropriate."
+    ],
+    "ctaLabel": "Request Engine Diagnostics",
     "benefits": [
       { "iconKey": "gauge", "title": "Restored Power & Compression" },
       { "iconKey": "shield", "title": "Leak-Free Reliability" },
@@ -53,17 +63,22 @@
     ],
     "scheduleTitle": "Signs Your BMW Engine Needs Attention",
     "scheduleDescription": "If you notice rough idling, misfires, burning oil odors, coolant or oil leaks, knocking noises, or a Check Engine Light, early inspection prevents minor wear from turning into major internal engine damage.",
-    "ctaSubtitle": "Trust your BMW engine to Sacramento's dedicated BMW specialists."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "transmission-service-repair",
-    "title": "Transmission Service & Repair",
-    "shortTitle": "Transmission Service & Repair",
+    "title": "Transmission Service and Repair",
+    "shortTitle": "Transmission Service and Repair",
     "iconKey": "transmission",
     "image": "/images/service/transmission-service.jpg",
     "secondaryImage": "/images/service/general-repair.jpg",
-    "heroDescription": "Smooth shifting and dependable drivetrain performance for automatic, DCT, and manual BMW transmissions.",
-    "intro": "Your BMW's transmission is engineered for crisp, responsive power delivery. At BTECH BMW SERVICE, we perform proper fluid and pan-filter services, mechatronic sealing sleeve repairs, and clutch replacements using factory-spec fluids.",
+    "heroDescription": "Restore Responsive Power Delivery",
+    "paragraphs": [
+      "Delayed shifting, unusual noises, transmission warnings and inconsistent acceleration may indicate developing transmission issues.",
+      "We provide specialized transmission assessments, fluid servicing, mechanical repairs and overhaul work according to the vehicle's transmission configuration.",
+      "Our approach focuses on identifying the source of the concern rather than relying solely on its symptoms."
+    ],
+    "ctaLabel": "Schedule Transmission Service",
     "benefits": [
       { "iconKey": "gauge", "title": "Smooth, Crisp Shifting" },
       { "iconKey": "shield", "title": "Protects Internal Gears" },
@@ -81,17 +96,22 @@
     ],
     "scheduleTitle": "When to Service Your BMW Transmission?",
     "scheduleDescription": "Even when labeled 'lifetime fluid,' BMW automatic transmissions benefit greatly from fluid and filter service every 50,000 – 60,000 miles. Schedule an inspection immediately if you experience delayed engagement, harsh shifts, or fluid leaks.",
-    "ctaSubtitle": "Keep your BMW drivetrain shifting smoothly with expert transmission care."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "brake-service-replacement",
-    "title": "Brake Service & Replacement",
-    "shortTitle": "Brake Service & Replacement",
+    "title": "Brake Service and Replacement",
+    "shortTitle": "Brake Service and Replacement",
     "iconKey": "brake",
     "image": "/images/service/brake-service.jpg",
     "secondaryImage": "/images/service/suspension-repair.jpg",
-    "heroDescription": "Confident stopping power with OEM-quality BMW brake pads, rotors, sensors, and fluid flushes.",
-    "intro": "BMW braking systems are designed for high-speed stability and precise pedal feel. We service standard and M-Sport brake systems using low-dust OEM or OE-equivalent pads, coated rotors, wear sensors, and DOT 4 LV brake fluid.",
+    "heroDescription": "Confidence Behind Every Stop",
+    "paragraphs": [
+      "Braking performance is fundamental to safe vehicle operation.",
+      "Our BMW brake services address worn pads, deteriorating rotors, unusual braking noises and changes in pedal response.",
+      "We assess braking components and recommend appropriate servicing or replacement based on their condition and the vehicle's requirements."
+    ],
+    "ctaLabel": "Book a Brake Inspection",
     "benefits": [
       { "iconKey": "shield", "title": "Maximum Stopping Safety" },
       { "iconKey": "gauge", "title": "Factory Pedal Feel" },
@@ -109,17 +129,22 @@
     ],
     "scheduleTitle": "When to Schedule Brake Service?",
     "scheduleDescription": "Schedule brake service whenever your BMW brake warning light illuminates, you hear squealing or grinding, feel steering wheel vibration while braking, or every 2 years for a routine brake fluid flush.",
-    "ctaSubtitle": "Ensure safe, responsive stopping power—book your BMW brake inspection today."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "suspension-steering-repair",
-    "title": "Suspension & Steering Repair",
-    "shortTitle": "Suspension & Steering Repair",
+    "title": "Suspension and Steering Repair",
+    "shortTitle": "Suspension and Steering Repair",
     "iconKey": "suspension",
     "image": "/images/service/suspension-repair.jpg",
     "secondaryImage": "/images/service/brake-service.jpg",
-    "heroDescription": "Restore BMW's signature handling, ride comfort, and steering precision.",
-    "intro": "Worn control arm bushings, struts, or tie rods quickly rob a BMW of its sharp handling and cause uneven tire wear. Our technicians inspect and replace suspension and steering components to restore tight, factory-fresh road feel.",
+    "heroDescription": "Maintain BMW's Distinctive Driving Dynamics",
+    "paragraphs": [
+      "Suspension and steering systems influence handling, ride comfort and vehicle stability.",
+      "We investigate concerns such as uneven tire wear, steering vibration, excessive movement, unusual suspension noises and inconsistent handling.",
+      "Our services address worn components and mechanical issues affecting the vehicle's driving characteristics."
+    ],
+    "ctaLabel": "Schedule Suspension Service",
     "benefits": [
       { "iconKey": "gauge", "title": "Sharp Cornering Precision" },
       { "iconKey": "shield", "title": "Smooth Ride Comfort" },
@@ -137,17 +162,22 @@
     ],
     "scheduleTitle": "Signs of Suspension or Steering Wear",
     "scheduleDescription": "Clunking over bumps, steering wheel vibration at highway speeds, wandering on the road, nose-diving under braking, or uneven tire tread wear are key indicators that your BMW suspension needs inspection.",
-    "ctaSubtitle": "Bring back the Ultimate Driving Machine feel with expert suspension repair."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "bmw-diagnostics",
-    "title": "BMW Diagnostics",
-    "shortTitle": "BMW Diagnostics",
+    "title": "Advanced BMW Diagnostics",
+    "shortTitle": "Advanced BMW Diagnostics",
     "iconKey": "diagnostics",
     "image": "/images/service/bmw-diagnostics.jpg",
     "secondaryImage": "/images/service/electrical-repair.jpg",
-    "heroDescription": "Factory-level fault code analysis, live module testing, and accurate root-cause troubleshooting.",
-    "intro": "Modern BMWs rely on dozens of interconnected control modules. Generic code readers only scratch the surface—at BTECH BMW SERVICE, we use advanced BMW diagnostic equipment combined with decades of hands-on experience to pinpoint the exact issue the first time.",
+    "heroDescription": "Find the Problem Behind the Warning",
+    "paragraphs": [
+      "Modern BMW vehicles rely on interconnected electronic and mechanical systems. A dashboard warning does not always identify the underlying cause.",
+      "Using BMW-focused diagnostic equipment, we investigate fault codes, performance concerns and system irregularities.",
+      "Diagnostic assessments help establish an informed approach to subsequent repairs."
+    ],
+    "ctaLabel": "Book BMW Diagnostics",
     "benefits": [
       { "iconKey": "gauge", "title": "Pinpoint Accuracy" },
       { "iconKey": "shield", "title": "No Guesswork Repairs" },
@@ -165,7 +195,7 @@
     ],
     "scheduleTitle": "When Should You Book BMW Diagnostics?",
     "scheduleDescription": "Any time a warning light appears on your dash, your BMW enters limp mode, or you experience intermittent drivability or electrical glitches—or before buying a pre-owned BMW.",
-    "ctaSubtitle": "Get fast, accurate answers for any warning light or drivability concern."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "cooling-system-service",
@@ -174,8 +204,13 @@
     "iconKey": "cooling",
     "image": "/images/service/cooling-system.jpg",
     "secondaryImage": "/images/service/engine-repair.jpg",
-    "heroDescription": "Prevent overheating and protect your BMW engine with proactive cooling system care.",
-    "intro": "BMW cooling systems operate under high heat and pressure, making radiators, expansion tanks, water pumps, and plastic coolant flanges critical maintenance items. We keep your cooling system sealed, pressurized, and running at ideal operating temperature.",
+    "heroDescription": "Protect Your Engine From Excessive Heat",
+    "paragraphs": [
+      "A properly functioning cooling system helps maintain appropriate engine operating temperatures.",
+      "We investigate coolant leaks, overheating, temperature fluctuations and deterioration affecting cooling system components.",
+      "Service recommendations may involve water pumps, thermostats, hoses, radiators or expansion tanks, depending on the identified concern."
+    ],
+    "ctaLabel": "Request Cooling System Service",
     "benefits": [
       { "iconKey": "shield", "title": "Prevents Overheating" },
       { "iconKey": "gauge", "title": "Stable Engine Temps" },
@@ -193,7 +228,7 @@
     ],
     "scheduleTitle": "When to Service Your BMW Cooling System?",
     "scheduleDescription": "We recommend proactive cooling system inspection every 50,000 – 60,000 miles, or immediately if you see low coolant warnings, sweet coolant smells, white steam, or rising temperature gauges.",
-    "ctaSubtitle": "Protect your engine from costly overheating—schedule cooling system service today."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "electrical-system-repair",
@@ -202,8 +237,13 @@
     "iconKey": "electrical",
     "image": "/images/service/electrical-repair.jpg",
     "secondaryImage": "/images/service/bmw-diagnostics.jpg",
-    "heroDescription": "Dependable troubleshooting for BMW batteries, alternators, starters, wiring, and electronics.",
-    "intro": "From parasitic battery drains and failing alternators to window regulators, lighting modules, and starter motors, our specialists diagnose and repair BMW electrical issues cleanly and reliably without guesswork.",
+    "heroDescription": "Specialized Attention to BMW Electronics",
+    "paragraphs": [
+      "Electrical issues can affect starting, charging, lighting, comfort features and overall vehicle operation.",
+      "Our diagnostic approach considers the relationship between electronic modules, wiring, sensors and associated mechanical systems.",
+      "We investigate electrical faults and recommend suitable repairs based on the findings."
+    ],
+    "ctaLabel": "Diagnose an Electrical Issue",
     "benefits": [
       { "iconKey": "gauge", "title": "Reliable Starting Power" },
       { "iconKey": "shield", "title": "Protects Control Modules" },
@@ -221,7 +261,7 @@
     ],
     "scheduleTitle": "Signs of BMW Electrical Issues",
     "scheduleDescription": "Slow engine cranking, flickering lights, 'Increased Battery Discharge' warnings, malfunctioning accessories, or repeated dead batteries are signs your charging or electrical system needs testing.",
-    "ctaSubtitle": "Solve frustrating electrical issues accurately with our BMW technicians."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "exhaust-system-service",
@@ -230,8 +270,13 @@
     "iconKey": "exhaust",
     "image": "/images/service/exhaust-service.jpg",
     "secondaryImage": "/images/service/engine-repair.jpg",
-    "heroDescription": "Clean emissions, quiet refinement, and optimal exhaust flow for your BMW.",
-    "intro": "A healthy exhaust system is essential for engine backpressure, emissions compliance, fuel efficiency, and cabin safety. As a California BAR certified shop, we service exhaust leaks, oxygen sensors, catalytic converters, and mounting hardware.",
+    "heroDescription": "Support Efficient and Proper Vehicle Operation",
+    "paragraphs": [
+      "Exhaust system concerns may present themselves through unusual noises, warning lights or changes in engine performance.",
+      "We assess exhaust components, connections and associated systems to identify potential mechanical deterioration or operational problems.",
+      "Repairs are performed according to the vehicle's configuration and applicable requirements."
+    ],
+    "ctaLabel": "Request Exhaust System Service",
     "benefits": [
       { "iconKey": "shield", "title": "California Emissions Ready" },
       { "iconKey": "gauge", "title": "Optimal Exhaust Flow" },
@@ -249,17 +294,22 @@
     ],
     "scheduleTitle": "When to Inspect Your BMW Exhaust?",
     "scheduleDescription": "Book an exhaust check if you hear rattling or louder-than-normal exhaust noise, smell exhaust fumes near the cabin, notice reduced fuel economy, or have an emissions-related Check Engine Light.",
-    "ctaSubtitle": "Keep your BMW clean, quiet, and compliant—schedule your exhaust inspection."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   },
   {
     "slug": "general-repair-maintenance",
-    "title": "General Repair & Maintenance",
-    "shortTitle": "General Repair & Maintenance",
+    "title": "General Repair and Maintenance",
+    "shortTitle": "General Repair and Maintenance",
     "iconKey": "general",
     "image": "/images/service/general-repair.jpg",
     "secondaryImage": "/images/service/oil-change.jpg",
-    "heroDescription": "Complete bumper-to-bumper BMW care for classic icons and modern daily drivers.",
-    "intro": "Whether you drive a classic 1974 BMW 2002, an E30/E36/E46 enthusiast coupe, or a modern BMW sedan or X-Series SUV, BTECH BMW SERVICE provides thorough scheduled maintenance, inspections, and general mechanical repairs tailored to your vehicle.",
+    "heroDescription": "Comprehensive Care Beyond Scheduled Servicing",
+    "paragraphs": [
+      "Age, mileage and regular driving can contribute to mechanical deterioration across numerous vehicle systems.",
+      "Our general BMW repair services address developing mechanical concerns, fluid leaks, component failures and other maintenance requirements.",
+      "From classic BMWs to newer performance vehicles, we assess each repair according to its individual circumstances."
+    ],
+    "ctaLabel": "Discuss Your BMW Repair Needs",
     "benefits": [
       { "iconKey": "shield", "title": "Factory Service Intervals" },
       { "iconKey": "gauge", "title": "Classic & Modern BMWs" },
@@ -277,6 +327,6 @@
     ],
     "scheduleTitle": "Keeping Up With Scheduled Maintenance",
     "scheduleDescription": "Following mileage- and time-based BMW maintenance intervals—and addressing small wear items early—is the single best way to preserve performance, safety, and resale value.",
-    "ctaSubtitle": "Need routine maintenance or a second opinion? Schedule your visit today."
+    "ctaSubtitle": "Give your vehicle the specialized attention it requires, whether you are maintaining its everyday performance or addressing a complex mechanical concern."
   }
 ]

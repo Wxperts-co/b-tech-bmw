@@ -1,69 +1,48 @@
-"use client";
-
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Gauge, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-interface BmwModelCard {
-  id: string;
+interface BmwModelShowcase {
   slug: string;
-  series: string;
   title: string;
-  models: string;
   description: string;
-  accent: string;
+  image: string;
 }
 
-const bmwModels: BmwModelCard[] = [
+const bmwModels: BmwModelShowcase[] = [
   {
-    id: "m-series",
     slug: "bmw-m-series",
-    series: "M PERFORMANCE",
     title: "BMW M Series",
-    models: "M2 • M3 • M4 • M5 • M8 • X5 M • X6 M",
     description:
-      "Track-calibrated engine tuning, DCT/M-Steptronic service, carbon-ceramic brakes, and differential care.",
-    accent: "from-[#0088CE] via-[#002B7F] to-[#E30613]",
+      "Performance-focused service for M2, M3, M4, M5 and M8 vehicles.",
+    image: "/images/models/bmw-m-series.jpg",
   },
   {
-    id: "x-series",
     slug: "bmw-x-series",
-    series: "SAV & CROSSOVER",
     title: "BMW X Series",
-    models: "X1 • X2 • X3 • X4 • X5 • X6 • X7 • XM",
     description:
-      "xDrive AWD transfer case service, air suspension calibration, cooling systems, and heavy-duty brake care.",
-    accent: "from-[#0052b4] to-[#0088CE]",
+      "Maintenance and mechanical repairs for BMW's versatile SUV lineup.",
+    image: "/images/models/bmw-x-series.jpg",
   },
   {
-    id: "sedans",
     slug: "bmw-sedans",
-    series: "EXECUTIVE SEDANS",
-    title: "3, 5 & 7 Series",
-    models: "320i • 330i • 340i • 530i • 540i • 740i • 750i",
-    description:
-      "Factory-scheduled maintenance, turbocharger & timing chain repair, and comfort electronics diagnostics.",
-    accent: "from-[#002B7F] to-[#0052b4]",
+    title: "BMW Sedans",
+    description: "Comprehensive care for the 3 Series, 5 Series and 7 Series.",
+    image: "/images/models/bmw-sedans.jpg",
   },
   {
-    id: "coupes",
     slug: "bmw-coupes-gran-coupes",
-    series: "COUPES & ROADSTERS",
-    title: "2, 4, 8 & Z Series",
-    models: "230i • M240i • 430i • 440i • 840i • Z3 • Z4",
+    title: "BMW Coupes and Gran Coupes",
     description:
-      "Precision wheel alignment, coilover & adaptive M suspension repair, and convertible top hydraulics.",
-    accent: "from-[#0088CE] to-[#00a8ff]",
+      "Specialized servicing for distinctive BMW sports and luxury models.",
+    image: "/images/models/bmw-coupes.jpg",
   },
   {
-    id: "classics",
     slug: "classic-bmws",
-    series: "HERITAGE & VINTAGE",
     title: "Classic BMWs",
-    models: "BMW 2002 • E30 • E36 • E46 • E39 • E60",
     description:
-      "Specialized mechanical restoration, VANOS rebuilds, manual transmission overhauls, and OEM sourcing.",
-    accent: "from-[#E30613] to-[#b8040f]",
+      "Mechanical maintenance and restoration-oriented repairs for the BMW 2002, E30, E36, E46 and other earlier generations.",
+    image: "/images/models/bmw-classics.jpg",
   },
 ];
 
@@ -71,103 +50,89 @@ export default function BmwModelsSection() {
   return (
     <section
       id="models"
-      className="relative w-full bg-white text-[#0d2240] py-12 sm:py-16 lg:py-20 overflow-hidden border-t border-slate-200 select-none"
+      className="relative w-full bg-white text-gray-900 py-14 sm:py-20 overflow-hidden border-t border-gray-200"
     >
-      {/* Subtle Clean White Showroom Ambient Highlights */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(0,136,206,0.05),transparent)]" />
-
       <div className="relative z-10 w-full max-w-[1920px] mx-auto px-3 sm:px-8 md:px-12 lg:px-16 xl:px-[80px]">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
-          <div className="flex items-center justify-center gap-2.5 mb-2">
-            <span className="inline-flex items-center -skew-x-24 gap-1 shrink-0">
-              <span className="w-2.5 h-5 bg-[#0088CE]" />
-              <span className="w-2.5 h-5 bg-[#002B7F]" />
-              <span className="w-2.5 h-5 bg-[#E30613]" />
-            </span>
-            <span className="text-xs sm:text-sm font-black italic tracking-[0.26em] text-[#0d2240] uppercase">
-              MODELS WE SERVICE
-            </span>
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-12 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 mb-3" aria-hidden="true">
+            <span className="w-2.5 h-4 bg-[#0072CE] -skew-x-[22deg]" />
+            <span className="w-2.5 h-4 bg-[#002B7F] -skew-x-[22deg]" />
+            <span className="w-2.5 h-4 bg-[#E30613] -skew-x-[22deg]" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-[50px] font-black italic tracking-tight leading-[1.06] text-[#0d2240]">
-            Every BMW Generation.{" "}
-            <span className="text-[#0050c8]">Factory-Level Care.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black italic tracking-tight leading-[1.08] text-[#0d2240]">
+            Specialized Care Across BMW Generations
           </h2>
 
-          <p className="mt-3 max-w-2xl text-xs sm:text-sm md:text-base font-medium text-slate-600 leading-relaxed">
-            From vintage 1974 BMW 2002 classics to modern M, X, and gas-powered
-            Series vehicles, our Sacramento shop has the specialized tools and
-            diagnostics for your BMW.
+          <p className="mt-3 text-base sm:text-lg font-bold text-[#0072CE]">
+            Every BMW model has its own personality. Its maintenance should
+            reflect that.
           </p>
 
-          <div className="w-20 h-[3.5px] bg-[#E30613] mt-4 rounded-full" />
+          <p className="mt-2.5 text-sm sm:text-base text-gray-600 leading-relaxed">
+            Our workshop provides specialized automotive care across multiple
+            BMW categories.
+          </p>
+
+          <div className="w-16 h-[3.5px] bg-[#E30613] mt-4 rounded-full" />
         </div>
 
-        {/* 5 BMW Model Cards (Centered Flex Grid: 3 on top, 2 centered below) */}
-        <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
-          {bmwModels.map((item) => (
-            <div
-              key={item.id}
-              className="group relative w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col justify-between rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-[#0072CE]/50 p-5 sm:p-6 shadow-[0_6px_20px_rgba(13,34,64,0.05)] hover:shadow-[0_14px_34px_rgba(0,114,206,0.14)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-            >
-              {/* Top Gradient Accent Bar */}
-              <div
-                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.accent}`}
-              />
+        {/* 5 Distinct BMW Model Showcase Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6">
+          {bmwModels.map((item, idx) => {
+            const spanClass =
+              idx < 2 ? "lg:col-span-3" : "lg:col-span-2";
+            const heightClass =
+              idx < 2 ? "h-64 sm:h-72 lg:h-80" : "h-60 sm:h-64 lg:h-72";
 
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[10px] sm:text-[11px] font-black tracking-[0.2em] text-[#0072CE] uppercase">
-                    {item.series}
-                  </span>
-                  <Gauge className="w-4 h-4 text-slate-400 group-hover:text-[#0072CE] transition-colors" />
+            return (
+              <Link
+                key={item.slug}
+                href={`/models/${item.slug}`}
+                className={`group relative overflow-hidden rounded-2xl border border-gray-200 hover:border-[#0072CE] bg-[#040812] shadow-lg hover:shadow-xl transition-all duration-300 ${spanClass} ${heightClass}`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 40vw"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/45 to-transparent" />
+
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
+                  <div>
+                    <div className="w-10 h-[3px] flex mb-2.5 rounded-full overflow-hidden">
+                      <span className="flex-1 bg-[#0088CE]" />
+                      <span className="flex-1 bg-[#002B7F]" />
+                      <span className="flex-1 bg-[#E30613]" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black italic text-white group-hover:text-[#00c8ff] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs sm:text-sm text-gray-200 leading-relaxed max-w-md">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <ArrowRight className="w-5 h-5 text-[#00c8ff] shrink-0 group-hover:translate-x-1 transition-transform" />
                 </div>
-
-                <h3 className="text-xl sm:text-2xl font-black italic text-[#0d2240] group-hover:text-[#0050c8] transition-colors">
-                  {item.title}
-                </h3>
-
-                <p className="mt-1.5 text-xs font-bold text-[#E30613] tracking-wide">
-                  {item.models}
-                </p>
-
-                <p className="mt-3 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-[#0d2240]">
-                <span className="inline-flex items-center gap-1.5 text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#0072CE]" />
-                  OEM Parts &amp; Diagnostics
-                </span>
-                <Link
-                  href={`/models/${item.slug}`}
-                  className="inline-flex items-center gap-1 text-[#0050c8] hover:text-[#E30613] transition-colors"
-                >
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </div>
-          ))}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Clean White Trust Strip Footer */}
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm font-bold text-[#0d2240]">
-          <span className="inline-flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#0072CE]" />
-            Dealership-Quality Equipment
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#E30613]" />
-            30+ Years Sacramento BMW Care • California BAR Certified
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#0072CE]" />
-            Warranty-Safe Maintenance
-          </span>
+        {/* Section CTA */}
+        <div className="mt-10 sm:mt-12 text-center">
+          <Link
+            href="/models/bmw-m-series"
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0052b4] to-[#0088CE] hover:brightness-110 text-white text-sm font-bold shadow-lg transition-all"
+          >
+            <span>Find Your BMW Model</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>

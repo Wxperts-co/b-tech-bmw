@@ -30,13 +30,15 @@ export async function generateMetadata({
   }
 
   return {
-    title: service.title,
+    title: {
+      absolute: `${service.title} | BMW Repair, Maintenance and Diagnostic Services in Sacramento, CA`,
+    },
     description: service.heroDescription,
     alternates: {
       canonical: `/services/${service.slug}`,
     },
     openGraph: {
-      title: `${service.title} | Btech BMW Service & Repair`,
+      title: `${service.title} | BMW Repair, Maintenance and Diagnostic Services in Sacramento, CA`,
       description: service.heroDescription,
       url: `/services/${service.slug}`,
       images: [service.image],

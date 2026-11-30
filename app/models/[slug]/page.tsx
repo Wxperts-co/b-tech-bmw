@@ -30,13 +30,15 @@ export async function generateMetadata({
   }
 
   return {
-    title: model.heroTitle,
+    title: {
+      absolute: `${model.title} | BMW Models We Service | M, X, 3, 5, 7 Series and Classic BMWs`,
+    },
     description: model.heroDescription,
     alternates: {
       canonical: `/models/${model.slug}`,
     },
     openGraph: {
-      title: `${model.heroTitle} | Btech BMW Service & Repair`,
+      title: `${model.title} | BMW Models We Service | M, X, 3, 5, 7 Series and Classic BMWs`,
       description: model.heroDescription,
       url: `/models/${model.slug}`,
       images: [model.image],

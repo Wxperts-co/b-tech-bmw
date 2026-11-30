@@ -35,7 +35,8 @@ export interface ServiceItem {
   image: string;
   secondaryImage: string;
   heroDescription: string;
-  intro: string;
+  paragraphs: string[];
+  ctaLabel: string;
   benefits: ServiceBenefit[];
   includesTitle: string;
   includes: string[];
@@ -43,6 +44,28 @@ export interface ServiceItem {
   scheduleDescription: string;
   ctaSubtitle: string;
 }
+
+const serviceFaqs = [
+  {
+    question: "How often should I service my BMW?",
+    answer:
+      "Service intervals vary according to model, mileage, operating conditions and manufacturer recommendations.",
+  },
+  {
+    question: "Can you perform major BMW engine repairs?",
+    answer:
+      "Yes. Our engine services include extensive mechanical repairs and complete overhauls when necessary.",
+  },
+  {
+    question: "Do you use OEM BMW parts?",
+    answer:
+      "We prioritize OEM and high-quality replacement parts appropriate to the repair.",
+  },
+  {
+    question: "Can I book an appointment for a check engine light?",
+    answer: "Yes. Contact us to arrange a diagnostic assessment.",
+  },
+];
 
 function MStripes({ className = "" }: { className?: string }) {
   return (
@@ -217,9 +240,22 @@ export default function ServiceDetailContent({
                 </div>
               </div>
 
-              <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-                {service.intro}
-              </p>
+              <div className="mt-4 space-y-3 text-sm sm:text-base text-gray-600 leading-relaxed">
+                {service.paragraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+
+              <div className="mt-5">
+                <Link
+                  href="/book-appointment"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-[#0078d4] to-[#00a3e0] hover:from-[#0066b2] hover:to-[#008ec4] text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>{service.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
 
               {/* 4 Benefit Cards */}
               <div className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
@@ -338,6 +374,112 @@ export default function ServiceDetailContent({
                   Convenient Scheduling
                 </h3>
               </div>
+            </div>
+          </div>
+
+          {/* 4. Comprehensive BMW Repair & Maintenance Overview */}
+          <div className="mt-14 sm:mt-16 rounded-2xl bg-[#f8fafc] border border-gray-200/90 p-6 sm:p-10 shadow-sm">
+            <div className="max-w-4xl">
+              <div className="flex items-center gap-2.5 mb-2">
+                <MStripes />
+                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#005596]">
+                  Specialized Equipment. Experienced Technicians. Model-Specific Care.
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-950">
+                Comprehensive BMW Repair and Maintenance Services
+              </h2>
+              <div className="mt-4 space-y-3 text-sm sm:text-base text-gray-600 leading-relaxed">
+                <p>
+                  BMW vehicles require a thorough understanding of the
+                  mechanical and electronic systems responsible for their
+                  performance.
+                </p>
+                <p>
+                  At Btech BMW Service, we provide comprehensive automotive
+                  maintenance and repair for classic and contemporary BMW
+                  models. With more than 30 years of specialized experience, we
+                  approach every service according to the vehicle&apos;s
+                  configuration, operating condition and individual
+                  requirements.
+                </p>
+                <p>
+                  Whether you need an oil change or a complete engine overhaul,
+                  our Sacramento workshop offers the expertise necessary to
+                  investigate and address your BMW&apos;s concerns.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  href="/book-appointment"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-[#0078d4] to-[#00a3e0] hover:from-[#0066b2] hover:to-[#008ec4] text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Schedule Your Service</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* 5. Frequently Asked Questions */}
+          <div className="mt-14 sm:mt-16">
+            <div className="text-center">
+              <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+                <MStripes className="shrink-0" />
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-950">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <div className="w-14 h-1 bg-[#e31e24] mx-auto mt-3 rounded-full" />
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {serviceFaqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="bg-[#f8fafc] rounded-xl p-6 border border-gray-200/80 shadow-sm"
+                >
+                  <h3 className="text-base sm:text-lg font-extrabold text-gray-950">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 6. Schedule Your BMW Service Today */}
+          <div className="mt-14 sm:mt-16 rounded-2xl bg-[#060d1b] text-white p-6 sm:p-10 border border-slate-800 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl">
+              <MStripes className="mb-2.5" />
+              <h2 className="text-2xl sm:text-3xl font-extrabold italic tracking-tight text-white">
+                Schedule Your BMW Service Today
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-gray-300 leading-relaxed">
+                {service.ctaSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <a
+                href="tel:9169558735"
+                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-white/[0.08] border border-white/20 text-white hover:text-[#00c8ff] font-bold text-sm transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#00c8ff]" />
+                <span>Call: (916) 955-8735</span>
+              </a>
+
+              <Link
+                href="/book-appointment"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#0078d4] to-[#00a3e0] hover:from-[#0066b2] hover:to-[#008ec4] text-white font-bold text-sm shadow-lg shadow-[#00a3e0]/25 transition-all"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Book Your Service Appointment</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
