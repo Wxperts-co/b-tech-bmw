@@ -127,8 +127,8 @@ export default function BmwModelDetailContent({
     <>
       {/* 1. Shared Dark Breadcrumb Banner (/images/breadcrumb-bg.jpg) */}
       <Breadcrum
-        title="Every BMW Generation. Specialized Automotive Care."
-        description="From Timeless Classics to Modern Performance Machines"
+        title={model.heroTitle}
+        description={model.heroDescription}
         items={[
           { label: "BMW Models", href: "/models" },
           { label: model.title },
@@ -253,9 +253,9 @@ export default function BmwModelDetailContent({
               </span>
             </div>
 
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold italic tracking-tight text-white">
+            <p className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold italic tracking-tight text-white">
               {model.heroTitle}
-            </h2>
+            </p>
             <p className="mt-1.5 text-sm sm:text-base font-bold italic text-sky-300">
               {model.heroDescription}
             </p>
@@ -343,33 +343,6 @@ export default function BmwModelDetailContent({
               <h3 className="mt-3 text-base font-extrabold text-gray-950">
                 Reliable &amp; Transparent Service
               </h3>
-            </div>
-          </div>
-
-          {/* BMW Roadsters Block */}
-          <div className="mt-14 rounded-2xl bg-[#f8fafc] border border-gray-200/90 p-6 sm:p-10 shadow-sm">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-2.5 mb-2">
-                <MStripes />
-                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#005596]">
-                  BMW Z3 | Z4
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold italic tracking-tight text-gray-950">
-                BMW Roadsters
-              </h2>
-              <div className="mt-4 space-y-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                <p>
-                  Whether enjoyed on weekends or driven regularly, BMW roadsters
-                  benefit from maintenance that considers their suspension,
-                  engine, transmission and convertible roof configurations.
-                </p>
-                <p>
-                  Contact our workshop to discuss your roadster&apos;s specific
-                  requirements, including age-related repairs and seasonal
-                  maintenance.
-                </p>
-              </div>
             </div>
           </div>
 

@@ -3254,6 +3254,9 @@
     .hover\:text-\[\#0072CE\]:hover {
       color: #0072CE;
     }
+    .hover\:text-inherit:hover {
+      color: inherit;
+    }
     .hover\:text-sky-400:hover {
       color: var(--color-sky-400);
     }

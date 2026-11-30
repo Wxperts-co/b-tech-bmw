@@ -146,23 +146,30 @@ export default function Header() {
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={servicesOpen}
-                    aria-haspopup="true"
-                    onClick={() => setServicesOpen((prev) => !prev)}
+                  <div
                     className={
                       isServices
-                        ? "relative px-4 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-[#00c8ff] font-bold shadow-[0_0_15px_rgba(0,200,255,0.25)] flex items-center gap-1.5 transition-all cursor-pointer"
-                        : "px-3.5 py-1.5 rounded-lg text-gray-200 hover:text-white hover:bg-white/[0.06] hover:border hover:border-white/10 flex items-center gap-1.5 transition-all font-semibold cursor-pointer"
+                        ? "relative px-4 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-[#00c8ff] font-bold shadow-[0_0_15px_rgba(0,200,255,0.25)] flex items-center gap-1.5 transition-all"
+                        : "px-3.5 py-1.5 rounded-lg text-gray-200 hover:text-white hover:bg-white/[0.06] hover:border hover:border-white/10 flex items-center gap-1.5 transition-all font-semibold"
                     }
                   >
-                    <span>Services</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isServices ? "text-[#00c8ff]" : "text-gray-400 group-hover:text-[#00c8ff]"} ${servicesOpen ? "rotate-180 text-[#00c8ff]" : ""}`} />
+                    <Link href="/services" className="hover:text-inherit">
+                      Services
+                    </Link>
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-haspopup="true"
+                      aria-label="Toggle Services menu"
+                      onClick={() => setServicesOpen((prev) => !prev)}
+                      className="cursor-pointer"
+                    >
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isServices ? "text-[#00c8ff]" : "text-gray-400 group-hover:text-[#00c8ff]"} ${servicesOpen ? "rotate-180 text-[#00c8ff]" : ""}`} />
+                    </button>
                     {isServices && (
                       <div className="absolute -bottom-1 left-2 right-2 h-[2px] bg-[#00c8ff] rounded-full shadow-[0_0_8px_#00c8ff]" />
                     )}
-                  </button>
+                  </div>
 
                   {servicesOpen && (
                     <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">

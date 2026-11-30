@@ -27,7 +27,7 @@ export default function ContactUsContent() {
     <>
       {/* 1. Shared Dark Breadcrumb Banner (/images/breadcrumb-bg.jpg) */}
       <Breadcrum
-        title="Get in Touch with BTECH BMW SERVICE"
+        title="Get in Touch with Btech BMW Service"
         description="Have a question, need a service, or want to schedule an appointment? Our BMW experts are here to help."
         items={[{ label: "Contact Us" }]}
       />
