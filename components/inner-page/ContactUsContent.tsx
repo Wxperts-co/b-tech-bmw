@@ -113,10 +113,10 @@ export default function ContactUsContent() {
         {/* Send Us a Message Full-Width Section */}
         <div className="order-1 lg:order-2 mt-0 lg:mt-12 relative w-full min-h-[600px] flex items-center overflow-hidden border-y border-gray-200/80 bg-[#f8fafc]">
           {/* Right BMW Wheel / Brake Visual Background */}
-          <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none">
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none" aria-hidden="true">
             <Image
               src="/images/contact-us-bg.jpg"
-              alt="BMW M brake caliper and wheel"
+              alt=""
               fill
               sizes="52vw"
               className="object-cover object-center"

@@ -493,10 +493,10 @@ export default function AboutUsContent() {
 
       {/* SECTION 10 – FINAL CTA (Dark, Text Left / Car Right) */}
       <section className="relative overflow-hidden bg-[#040812] text-white pt-14 sm:pt-20 pb-36 sm:pb-32 lg:pb-32">
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <Image
             src="/images/service-section-bg-1.jpg"
-            alt="BMW front grille"
+            alt=""
             fill
             sizes="100vw"
             className="object-cover object-right opacity-85"

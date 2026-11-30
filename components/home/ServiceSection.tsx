@@ -141,10 +141,10 @@ export default function ServiceSection() {
       className="relative w-full bg-[#030914] text-white py-10 sm:py-14 lg:py-16 overflow-hidden border-t border-white/10 select-none"
     >
       {/* Exact Studio Background Image: /images/service-section-bg-1.jpg */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0" aria-hidden="true">
         <Image
           src="/images/service-section-bg-1.jpg"
-          alt="Comprehensive BMW Service & Repair Studio Background"
+          alt=""
           fill
           unoptimized
           className="object-cover object-center w-full h-full"

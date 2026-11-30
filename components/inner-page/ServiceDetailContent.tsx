@@ -42,6 +42,7 @@ export interface ServiceItem {
   includes: string[];
   scheduleTitle: string;
   scheduleDescription: string;
+  secondaryImageAlt?: string;
   ctaSubtitle: string;
 }
 
@@ -147,12 +148,12 @@ export default function ServiceDetailContent({
               <div className="bg-[#060d1b] text-white rounded-2xl p-5 shadow-xl border border-slate-800/80">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
                   <MStripes />
-                  <h2 className="text-lg font-extrabold italic tracking-tight text-white">
+                  <p className="text-lg font-extrabold italic tracking-tight text-white">
                     Our BMW Services
-                  </h2>
+                  </p>
                 </div>
 
-                <nav aria-label="BMW Services" className="mt-4 space-y-1.5">
+                <nav aria-label="Services" className="mt-4 space-y-1.5">
                   {allServices.map((item) => {
                     const isActive = item.slug === service.slug;
                     return (
@@ -182,10 +183,10 @@ export default function ServiceDetailContent({
                 </nav>
 
                 {/* Embedded Dark BMW Image */}
-                <div className="mt-5 relative h-28 rounded-xl overflow-hidden border border-white/10">
+                <div className="mt-5 relative h-28 rounded-xl overflow-hidden border border-white/10" aria-hidden="true">
                   <Image
                     src="/images/service-section-bg-1.jpg"
-                    alt="BMW Service Studio"
+                    alt=""
                     fill
                     sizes="300px"
                     className="object-cover object-center"
@@ -323,7 +324,7 @@ export default function ServiceDetailContent({
                 <div className="md:col-span-6 relative min-h-[260px] md:min-h-[360px] lg:min-h-[400px] h-full bg-[#040812]">
                   <Image
                     src={service.secondaryImage}
-                    alt={service.scheduleTitle}
+                    alt={service.secondaryImageAlt || service.scheduleTitle}
                     fill
                     sizes="(max-width: 768px) 100vw, 40vw"
                     className="object-cover object-center"

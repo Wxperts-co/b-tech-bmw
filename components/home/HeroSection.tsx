@@ -249,7 +249,7 @@ export default function HeroSection() {
   return (
     <section className="relative h-full w-full flex flex-col justify-end overflow-hidden bg-black text-white">
       {/* Background Container: Responsive Desktop & Mobile Video */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 overflow-hidden bg-black">
+      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 overflow-hidden bg-black" aria-hidden="true">
         {/* Desktop Video (>= md) */}
         <video
           ref={desktopVideoRef}

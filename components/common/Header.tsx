@@ -111,7 +111,7 @@ export default function Header() {
             {/* Bottom Row: Centered Navigation Tabs (Home to Contact Us) + Schedule CTA on Right */}
             <div className="relative flex items-center justify-center sm:pt-1">
               {/* Navigation Tabs: Centered directly underneath the centered Top Contact Bar */}
-              <nav className="hidden xl:flex items-center justify-center flex-1 gap-2 lg:gap-3 text-[14.5px] lg:text-[15px] font-semibold text-white xl:pr-[160px] 2xl:pr-[190px]">
+              <nav aria-label="Main" className="hidden xl:flex items-center justify-center flex-1 gap-2 lg:gap-3 text-[14.5px] lg:text-[15px] font-semibold text-white xl:pr-[160px] 2xl:pr-[190px]">
                 <Link
                   href="/"
                   className={
@@ -148,6 +148,8 @@ export default function Header() {
                 >
                   <button
                     type="button"
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="true"
                     onClick={() => setServicesOpen((prev) => !prev)}
                     className={
                       isServices
@@ -268,6 +270,7 @@ export default function Header() {
               <div className="flex xl:hidden items-center gap-3 ml-auto">
                 <Link
                   href="/book-appointment"
+                  aria-label="Book an appointment"
                   className="flex sm:hidden items-center justify-center p-2 rounded-lg bg-[#007fff] text-white shadow-md"
                 >
                   <Calendar className="w-4 h-4" />

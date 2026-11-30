@@ -8,10 +8,10 @@ export default function AboutSection() {
       id="about"
       className="relative w-full bg-white text-gray-900 py-14 sm:py-20 overflow-hidden border-t border-gray-200"
     >
-      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0" aria-hidden="true">
         <Image
           src="/images/about-bg.jpg"
-          alt="Btech BMW Service Sacramento workshop background"
+          alt=""
           fill
           sizes="100vw"
           className="object-cover object-center w-full h-full opacity-90"

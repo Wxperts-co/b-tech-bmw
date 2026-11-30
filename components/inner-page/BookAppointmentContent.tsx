@@ -105,10 +105,10 @@ export default function BookAppointmentContent() {
               </div>
 
               {/* Bottom BMW Visual */}
-              <div className="relative h-44 sm:h-52 w-full mt-2">
+              <div className="relative h-44 sm:h-52 w-full mt-2" aria-hidden="true">
                 <Image
                   src="/images/service-section-bg-1.jpg"
-                  alt="Btech BMW Service studio"
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover object-center"

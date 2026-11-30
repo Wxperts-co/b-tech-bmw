@@ -86,10 +86,10 @@ export default function Footer() {
 
       {/* Background Image (/images/footer-bg.jpg) + Left-to-Right & Bottom-Left-to-Top-Right Dark Overlay */}
       <div className="relative w-full overflow-hidden pt-20 sm:pt-24">
-        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0" aria-hidden="true">
           <Image
             src="/images/footer-bg.jpg"
-            alt="Btech BMW Service Footer Background"
+            alt=""
             fill
             unoptimized
             className="object-cover object-center w-full h-full"
@@ -101,7 +101,7 @@ export default function Footer() {
         </div>
 
         {/* Centered /// M Emblem in Top Carbon Arch */}
-        <div className="relative z-10 w-full pt-2 pb-2 flex items-center justify-center gap-1.5">
+        <div className="relative z-10 w-full pt-2 pb-2 flex items-center justify-center gap-1.5" aria-hidden="true">
           <span className="inline-flex items-center -skew-x-28 gap-1 shadow-[0_0_14px_rgba(0,136,206,0.5)]">
             <span className="w-4 h-6 bg-[#0088CE]" />
             <span className="w-4 h-6 bg-[#002B7F]" />

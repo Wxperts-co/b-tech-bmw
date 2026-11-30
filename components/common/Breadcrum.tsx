@@ -24,10 +24,10 @@ export default function Breadcrum({
 
   return (
     <section className="relative overflow-hidden bg-[#040812] text-white min-h-[400px] md:min-h-[500px] flex items-center pt-32 sm:pt-40 pb-12 sm:pb-16">
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <Image
           src={bgImage}
-          alt={title}
+          alt=""
           fill
           priority
           sizes="100vw"

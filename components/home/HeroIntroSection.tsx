@@ -6,10 +6,10 @@ export default function HeroIntroSection() {
   return (
     <section className="relative w-full min-h-[400px] lg:h-[400px] flex items-center overflow-hidden bg-[#040812] text-white py-10 lg:py-0 border-t border-white/10">
       {/* Subtle Dark Studio Background with BMW M Ambient Glow */}
-      <div className="absolute inset-0 pointer-events-none select-none z-0">
+      <div className="absolute inset-0 pointer-events-none select-none z-0" aria-hidden="true">
         <Image
           src="/images/service-section-bg-1.jpg"
-          alt="BMW workshop studio lighting"
+          alt=""
           fill
           sizes="100vw"
           className="object-cover object-center opacity-45"
