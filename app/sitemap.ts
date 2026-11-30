@@ -3,7 +3,7 @@ import servicesData from "@/data/services.json";
 import modelsData from "@/data/models.json";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://btechbmwservice.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.btechbmwservice.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

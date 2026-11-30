@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://btechbmwservice.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.btechbmwservice.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
