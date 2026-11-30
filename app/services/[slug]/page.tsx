@@ -6,6 +6,7 @@ import ServiceDetailContent, {
   type ServiceItem,
 } from "@/components/inner-page/ServiceDetailContent";
 import servicesData from "@/data/services.json";
+import { buildPageMetadata, SERVICE_SEO } from "@/lib/seo";
 
 const services = servicesData as ServiceItem[];
 
@@ -29,21 +30,14 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: {
-      absolute: `${service.title} | BMW Repair, Maintenance and Diagnostic Services in Sacramento, CA`,
-    },
-    description: service.heroDescription,
-    alternates: {
-      canonical: `/services/${service.slug}`,
-    },
-    openGraph: {
-      title: `${service.title} | BMW Repair, Maintenance and Diagnostic Services in Sacramento, CA`,
-      description: service.heroDescription,
-      url: `/services/${service.slug}`,
-      images: [service.image],
-    },
-  };
+  const seo = SERVICE_SEO[service.slug];
+  return buildPageMetadata({
+    title: seo?.title || `${service.title} | Btech BMW`,
+    description: seo?.description || service.heroDescription,
+    path: `/services/${service.slug}`,
+    image: service.image,
+    imageAlt: seo?.imageAlt || service.title,
+  });
 }
 
 export default async function ServiceDetailPage({

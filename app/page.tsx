@@ -10,16 +10,9 @@ import ServiceAreaHomeSection from "@/components/home/ServiceAreaHomeSection";
 import FaqSection from "@/components/home/FaqSection";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import Footer from "@/components/common/Footer";
+import { buildPageMetadata, STATIC_PAGE_SEO } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Independent BMW Repair and Service in Sacramento, CA | Btech BMW",
-  },
-  alternates: {
-    canonical: "/",
-  },
-};
+export const metadata: Metadata = buildPageMetadata(STATIC_PAGE_SEO.home);
 
 export default function Home() {
   return (

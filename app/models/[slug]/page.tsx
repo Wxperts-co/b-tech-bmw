@@ -6,6 +6,7 @@ import BmwModelDetailContent, {
   type BmwModelItem,
 } from "@/components/inner-page/BmwModelDetailContent";
 import modelsData from "@/data/models.json";
+import { buildPageMetadata, MODEL_SEO } from "@/lib/seo";
 
 const models = modelsData as BmwModelItem[];
 
@@ -29,21 +30,14 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: {
-      absolute: `${model.title} | BMW Models We Service | M, X, 3, 5, 7 Series and Classic BMWs`,
-    },
-    description: model.heroDescription,
-    alternates: {
-      canonical: `/models/${model.slug}`,
-    },
-    openGraph: {
-      title: `${model.title} | BMW Models We Service | M, X, 3, 5, 7 Series and Classic BMWs`,
-      description: model.heroDescription,
-      url: `/models/${model.slug}`,
-      images: [model.image],
-    },
-  };
+  const seo = MODEL_SEO[model.slug];
+  return buildPageMetadata({
+    title: seo?.title || `${model.heroTitle} | Btech BMW`,
+    description: seo?.description || model.heroDescription,
+    path: `/models/${model.slug}`,
+    image: model.image,
+    imageAlt: seo?.imageAlt || model.heroTitle,
+  });
 }
 
 export default async function BmwModelDetailPage({
