@@ -225,9 +225,9 @@ export default function ServiceDetailContent({
                       BMW Service
                     </span>
                   </div>
-                  <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-950">
+                  <p className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-950">
                     {service.title}
-                  </h2>
+                  </p>
                 </div>
 
                 {/* Subtle BMW Roundel Watermark */}
