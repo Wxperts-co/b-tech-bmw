@@ -2,15 +2,20 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Car,
-  CheckCircle2,
+  Loader2,
   Mail,
   MessageSquare,
   Phone,
   Send,
   User,
 } from "lucide-react";
+import { contactFormSchema } from "@/lib/form-schemas";
+import MathCaptchaField, {
+  useMathCaptcha,
+} from "@/components/inner-page/MathCaptchaField";
 
 const serviceOptions = [
   "Oil Change & Routine Maintenance",
@@ -26,65 +31,73 @@ const serviceOptions = [
 ];
 
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
+  const [messageLength, setMessageLength] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const captcha = useMathCaptcha();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
-    const service = String(formData.get("service") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-    const website = String(formData.get("website") || "").trim();
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      service: String(formData.get("service") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+      website: String(formData.get("website") || "").trim(),
+      captchaAnswer: captcha.answer,
+      captchaToken: captcha.token,
+    };
 
-    if (website.length > 0) {
-      setSubmitted(true);
+    if (payload.website.length > 0) {
+      router.push("/thank-you?type=contact");
       return;
     }
 
-    if (
-      name.length < 2 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      phone.replace(/\D/g, "").length < 7 ||
-      service.length === 0 ||
-      message.length < 3
-    ) {
-      setError("Please complete all required fields with valid contact details.");
+    const parsed = contactFormSchema.safeParse(payload);
+    if (!parsed.success) {
+      setError(
+        parsed.error.issues[0]?.message ||
+          "Please complete all required fields with valid contact details."
+      );
       return;
     }
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        refreshCaptcha?: boolean;
+      };
+
+      if (!res.ok) {
+        setError(data.error || "Unable to send your message. Please try again.");
+        if (data.refreshCaptcha) {
+          void captcha.refreshCaptcha();
+        }
+        return;
+      }
+
+      router.push("/thank-you?type=contact");
+    } catch {
+      setError(
+        "Network error while sending your message. Please try again or call (916) 955-8735."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-  if (submitted) {
-    return (
-      <div className="mt-6 rounded-2xl bg-sky-50 border border-sky-200 p-6 sm:p-8 text-center shadow-sm">
-        <CheckCircle2 className="w-12 h-12 text-[#0070c0] mx-auto" />
-        <h3 className="mt-3 text-xl font-extrabold text-gray-950">
-          Message Sent Successfully!
-        </h3>
-        <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
-          Thank you for contacting Btech BMW Service. Our team will get back to
-          you shortly, or call us directly at{" "}
-          <a href="tel:9169558735" className="font-bold text-[#0070c0]">
-            (916) 955-8735
-          </a>
-          .
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0070c0] hover:bg-[#005596] text-white text-xs font-bold transition-colors cursor-pointer"
-        >
-          Send Another Message
-        </button>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -196,11 +209,26 @@ export default function ContactForm() {
           name="message"
           required
           aria-required="true"
+          maxLength={200}
           rows={4}
-          placeholder="Your Message *"
+          onChange={(e) => setMessageLength(e.target.value.length)}
+          placeholder="Your Message * (max 200 characters)"
           className="w-full rounded-xl border border-gray-200 bg-white/95 pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-[#0078d4] focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20 resize-y"
         />
+        <div className="mt-1 text-right text-xs text-gray-500">
+          {messageLength} / 200
+        </div>
       </div>
+
+      <MathCaptchaField
+        id="contact-captcha"
+        question={captcha.question}
+        loading={captcha.loading}
+        answer={captcha.answer}
+        onAnswerChange={captcha.setAnswer}
+        onRefresh={() => void captcha.refreshCaptcha()}
+        inputBgClass="bg-white/95"
+      />
 
       {error && (
         <p role="alert" className="text-xs sm:text-sm font-semibold text-red-600">
@@ -210,11 +238,21 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0068d6] to-[#00a3e0] hover:from-[#0056b8] hover:to-[#008ec4] text-white font-bold text-sm shadow-lg shadow-[#00a3e0]/30 transition-all cursor-pointer"
+        disabled={isSubmitting || captcha.loading || !captcha.token}
+        className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0068d6] to-[#00a3e0] hover:from-[#0056b8] hover:to-[#008ec4] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-[#00a3e0]/30 transition-all cursor-pointer"
       >
-        <Send className="w-4 h-4" />
-        <span>Send Message</span>
-        <span aria-hidden="true">→</span>
+        {isSubmitting ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            <span>Sending Message...</span>
+          </>
+        ) : (
+          <>
+            <Send className="w-4 h-4" />
+            <span>Send Message</span>
+            <span aria-hidden="true">→</span>
+          </>
+        )}
       </button>
 
       <p className="text-xs text-gray-500">

@@ -2,18 +2,23 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Calendar,
   Car,
   Check,
-  CheckCircle2,
   Clock,
+  Loader2,
   Mail,
   MessageSquare,
   Phone,
   Settings,
   User,
 } from "lucide-react";
+import { appointmentFormSchema } from "@/lib/form-schemas";
+import MathCaptchaField, {
+  useMathCaptcha,
+} from "@/components/inner-page/MathCaptchaField";
 
 const serviceOptions = [
   "Oil Change & Routine Maintenance",
@@ -39,74 +44,80 @@ const timeSlots = [
 ];
 
 export default function BookAppointmentForm() {
+  const router = useRouter();
   const [selectedTime, setSelectedTime] = useState("9:00 AM");
-  const [submitted, setSubmitted] = useState(false);
+  const [detailsLength, setDetailsLength] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const captcha = useMathCaptcha();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
-    const model = String(formData.get("model") || "").trim();
-    const service = String(formData.get("service") || "").trim();
-    const date = String(formData.get("date") || "").trim();
-    const time = String(formData.get("time") || selectedTime).trim();
-    const website = String(formData.get("website") || "").trim();
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      model: String(formData.get("model") || "").trim(),
+      service: String(formData.get("service") || "").trim(),
+      date: String(formData.get("date") || "").trim(),
+      time: String(formData.get("time") || selectedTime).trim(),
+      details: String(formData.get("details") || "").trim(),
+      website: String(formData.get("website") || "").trim(),
+      captchaAnswer: captcha.answer,
+      captchaToken: captcha.token,
+    };
 
-    if (website.length > 0) {
-      setSubmitted(true);
+    if (payload.website.length > 0) {
+      router.push("/thank-you?type=appointment");
       return;
     }
 
-    if (
-      name.length < 2 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      phone.replace(/\D/g, "").length < 7 ||
-      model.length < 1 ||
-      service.length === 0 ||
-      date.length === 0 ||
-      time.length === 0
-    ) {
+    const parsed = appointmentFormSchema.safeParse(payload);
+    if (!parsed.success) {
       setError(
-        "Please complete all required appointment fields with valid details."
+        parsed.error.issues[0]?.message ||
+          "Please complete all required appointment fields with valid details."
       );
       return;
     }
 
-    setSubmitted(true);
-  };
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/book-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
 
-  if (submitted) {
-    return (
-      <div className="mt-8 rounded-2xl bg-sky-50 border border-sky-200 p-8 text-center shadow-sm">
-        <CheckCircle2 className="w-12 h-12 text-[#0070c0] mx-auto" />
-        <h3 className="mt-3 text-xl font-extrabold text-gray-950">
-          Appointment Request Received!
-        </h3>
-        <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-          Thank you for requesting an appointment at{" "}
-          <span className="font-bold text-gray-900">{selectedTime}</span>. Our
-          Sacramento BMW specialists will confirm your slot shortly, or call us
-          at{" "}
-          <a href="tel:9169558735" className="font-bold text-[#0070c0]">
-            (916) 955-8735
-          </a>
-          .
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0070c0] hover:bg-[#005596] text-white text-xs font-bold transition-colors cursor-pointer"
-        >
-          Book Another Appointment
-        </button>
-      </div>
-    );
-  }
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        refreshCaptcha?: boolean;
+      };
+
+      if (!res.ok) {
+        setError(
+          data.error ||
+            "Unable to submit your appointment request. Please try again."
+        );
+        if (data.refreshCaptcha) {
+          void captcha.refreshCaptcha();
+        }
+        return;
+      }
+
+      router.push("/thank-you?type=appointment");
+    } catch {
+      setError(
+        "Network error while sending your request. Please try again or call (916) 955-8735."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -283,11 +294,26 @@ export default function BookAppointmentForm() {
         <textarea
           id="book-details"
           name="details"
+          maxLength={200}
           rows={3}
-          placeholder="Additional Details (Optional) — Tell us more about your BMW or the issue you're experiencing..."
+          onChange={(e) => setDetailsLength(e.target.value.length)}
+          placeholder="Additional Details (Optional, max 200 characters) — Tell us more about your BMW or the issue you're experiencing..."
           className="w-full rounded-xl border border-gray-200 bg-[#f8fafc] pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#0078d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20 resize-y"
         />
+        <div className="mt-1 text-right text-xs text-gray-500">
+          {detailsLength} / 200
+        </div>
       </div>
+
+      <MathCaptchaField
+        id="book-captcha"
+        question={captcha.question}
+        loading={captcha.loading}
+        answer={captcha.answer}
+        onAnswerChange={captcha.setAnswer}
+        onRefresh={() => void captcha.refreshCaptcha()}
+        inputBgClass="bg-[#f8fafc]"
+      />
 
       {error && (
         <p role="alert" className="text-xs sm:text-sm font-semibold text-red-600 text-center">
@@ -299,11 +325,21 @@ export default function BookAppointmentForm() {
       <div className="pt-2 flex flex-col items-center gap-3">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
+          disabled={isSubmitting || captcha.loading || !captcha.token}
+          className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#b8000f] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm tracking-wide shadow-[0_10px_28px_rgba(227,6,19,0.4)] transition-all cursor-pointer"
         >
-          <Calendar className="w-4 h-4" />
-          <span>Book Appointment</span>
-          <span aria-hidden="true">→</span>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Booking Appointment...</span>
+            </>
+          ) : (
+            <>
+              <Calendar className="w-4 h-4" />
+              <span>Book Appointment</span>
+              <span aria-hidden="true">→</span>
+            </>
+          )}
         </button>
 
         <p className="text-xs text-gray-500 text-center">
