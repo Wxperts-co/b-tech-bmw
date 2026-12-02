@@ -7,7 +7,7 @@ export default function PrivacyPolicyContent() {
     <>
       <Breadcrum
         title="Privacy Policy"
-        description="How Btech BMW Service collects, uses, and protects your information."
+        description="How BTech BMW Service collects, uses, and protects your information."
         items={[{ label: "Privacy Policy" }]}
       />
 
@@ -70,7 +70,7 @@ export default function PrivacyPolicyContent() {
               </h2>
               <p className="mt-3">
                 If you have questions about this Privacy Policy or wish to
-                submit a privacy request, contact Btech BMW Service at{" "}
+                submit a privacy request, contact BTech BMW Service at{" "}
                 <a
                   href="mailto:btechbmwservice@gmail.com"
                   className="font-semibold text-[#005596] hover:underline"

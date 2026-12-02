@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "Is Btech BMW Service an independent BMW repair shop?",
+    question: "Is BTech BMW Service an independent BMW repair shop?",
     answer:
       "Yes. We specialize in independent BMW maintenance, diagnostics and mechanical repairs.",
   },
@@ -55,11 +55,10 @@ export default function FaqSection() {
               return (
                 <div
                   key={faq.question}
-                  className={`rounded-2xl border transition-colors ${
-                    isOpen
+                  className={`rounded-2xl border transition-colors ${isOpen
                       ? "border-[#00c8ff]/50 bg-white/[0.06]"
                       : "border-white/10 bg-white/[0.03] hover:border-white/25"
-                  }`}
+                    }`}
                 >
                   <h3>
                     <button
@@ -72,19 +71,17 @@ export default function FaqSection() {
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#00c8ff] shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#00c8ff] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                   </h3>
 
                   <div
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen
+                    className={`grid transition-all duration-300 ease-in-out ${isOpen
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0"
-                    }`}
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 sm:px-6 pb-5 text-sm sm:text-base text-gray-300 leading-relaxed">

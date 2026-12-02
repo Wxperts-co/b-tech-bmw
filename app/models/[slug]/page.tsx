@@ -57,7 +57,7 @@ export async function generateMetadata({
 
   const seo = MODEL_SEO[model.slug];
   return buildPageMetadata({
-    title: seo?.title || `${model.heroTitle} | Btech BMW`,
+    title: seo?.title || `${model.heroTitle} | BTech BMW`,
     description: seo?.description || model.heroDescription,
     path: `/models/${model.slug}`,
     image: model.image,

@@ -69,9 +69,8 @@ function ModelCardBadge({ badge, isActive }: { badge: string; isActive: boolean 
       <div className="inline-flex items-center gap-1.5" aria-hidden="true">
         <MStripes />
         <span
-          className={`text-xl font-black italic tracking-tight ${
-            isActive ? "text-white" : "text-gray-900"
-          }`}
+          className={`text-xl font-black italic tracking-tight ${isActive ? "text-white" : "text-gray-900"
+            }`}
         >
           M
         </span>
@@ -81,9 +80,8 @@ function ModelCardBadge({ badge, isActive }: { badge: string; isActive: boolean 
   if (badge === "X") {
     return (
       <span
-        className={`text-xl font-black italic tracking-tight ${
-          isActive ? "text-[#00c8ff]" : "text-gray-900"
-        }`}
+        className={`text-xl font-black italic tracking-tight ${isActive ? "text-[#00c8ff]" : "text-gray-900"
+          }`}
         aria-hidden="true"
       >
         X
@@ -154,7 +152,7 @@ export default function BmwModelDetailContent({
                 remarkably different.
               </p>
               <p>
-                At Btech BMW Service, we appreciate the engineering that
+                At BTech BMW Service, we appreciate the engineering that
                 distinguishes each BMW generation. Our experience spans more
                 than three decades of automotive development, allowing us to
                 approach maintenance and repair with an understanding of both
@@ -207,16 +205,14 @@ export default function BmwModelDetailContent({
                       <ModelCardBadge badge={item.badge} isActive={isActive} />
                     </div>
                     <h3
-                      className={`text-sm sm:text-base font-extrabold leading-snug ${
-                        isActive ? "text-white" : "text-gray-950"
-                      }`}
+                      className={`text-sm sm:text-base font-extrabold leading-snug ${isActive ? "text-white" : "text-gray-950"
+                        }`}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className={`mt-0.5 text-xs ${
-                        isActive ? "text-sky-200" : "text-gray-600"
-                      }`}
+                      className={`mt-0.5 text-xs ${isActive ? "text-sky-200" : "text-gray-600"
+                        }`}
                     >
                       {item.shortModels}
                     </p>
@@ -382,7 +378,7 @@ export default function BmwModelDetailContent({
         <div className="relative w-full h-56 sm:h-72 lg:h-96 overflow-hidden">
           <Image
             src="/images/models/bmw-lineup.jpg"
-            alt="Full lineup of BMW models serviced at Btech BMW Service"
+            alt="Full lineup of BMW models serviced at BTech BMW Service"
             fill
             sizes="100vw"
             className="object-cover object-center"

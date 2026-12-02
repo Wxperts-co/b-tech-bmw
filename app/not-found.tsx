@@ -8,7 +8,7 @@ import Footer from "@/components/common/Footer";
 export const metadata: Metadata = {
   title: "Page Not Found (404)",
   description:
-    "The page you requested could not be found. Return to Btech BMW Service & Repair in Sacramento, CA.",
+    "The page you requested could not be found. Return to BTech BMW Service & Repair in Sacramento, CA.",
   robots: {
     index: false,
     follow: true,
@@ -24,7 +24,7 @@ export default function NotFound() {
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/images/breadcrumb-bg.jpg"
-            alt="Btech BMW Service workshop"
+            alt="BTech BMW Service workshop"
             fill
             sizes="100vw"
             className="object-cover object-center opacity-40"

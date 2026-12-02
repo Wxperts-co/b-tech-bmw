@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${BUSINESS_NAME} | Sacramento, CA`,
-    template: "%s | Btech BMW",
+    template: "%s | BTech BMW",
   },
   description:
     "Independent BMW maintenance, diagnostics and mechanical repair in Sacramento, CA. Over 30 years of BMW experience. Call (916) 955-8735.",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/hero-poster.jpg`,
         width: 1200,
         height: 630,
-        alt: "Btech BMW Service & Repair in Sacramento, CA",
+        alt: "BTech BMW Service & Repair in Sacramento, CA",
       },
     ],
   },

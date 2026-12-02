@@ -122,7 +122,7 @@ export default function Footer() {
               <div className="mb-3">
                 <Image
                   src="/images/bmw-logo.png"
-                  alt="Btech BMW Service Shield"
+                  alt="BTech BMW Service Shield"
                   width={1167}
                   height={1072}
                   sizes="120px"
@@ -131,7 +131,7 @@ export default function Footer() {
                 />
               </div>
 
-              
+
 
               <p className="mt-4 text-xs sm:text-[13px] text-gray-200 leading-relaxed max-w-xs drop-shadow">
                 30+ years of specialized BMW care. California Bureau of
@@ -253,17 +253,17 @@ export default function Footer() {
                 </div>
               </div>
 
-             
+
             </div>
           </div>
 
-         
+
 
           {/* Bottom Bar: Redesigned Copyright + WXPERTS Agency Credits + Real Social Media Icons */}
           <div className="pt-5 border-t border-white/15 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-gray-200">
             {/* Left: Copyright & Business Name */}
             <p className="text-center lg:text-left font-medium text-white">
-              &copy; 2026 <span className="font-bold text-[#00c8ff]">Btech BMW Service</span>. All rights reserved.
+              &copy; 2026 <span className="font-bold text-[#00c8ff]">BTech BMW Service</span>. All rights reserved.
             </p>
 
             {/* Center: Redesigned WXPERTS Services & Agency Badge */}

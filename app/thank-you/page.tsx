@@ -5,9 +5,9 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 
 export const metadata: Metadata = {
-  title: "Thank You | Btech BMW Service & Repair",
+  title: "Thank You | BTech BMW Service & Repair",
   description:
-    "Thank you for contacting Btech BMW Service & Repair in Sacramento, CA. Our BMW specialists have received your request.",
+    "Thank you for contacting BTech BMW Service & Repair in Sacramento, CA. Our BMW specialists have received your request.",
   robots: {
     index: false,
     follow: false,

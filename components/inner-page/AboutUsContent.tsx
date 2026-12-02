@@ -77,7 +77,7 @@ export default function AboutUsContent() {
                 <div className="relative z-10 overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(13,34,64,0.18)] border border-gray-200">
                   <Image
                     src="/images/about-page.jpg"
-                    alt="Btech BMW Service workshop and technician"
+                    alt="BTech BMW Service workshop and technician"
                     width={800}
                     height={560}
                     className="w-full h-auto object-cover"
@@ -90,7 +90,7 @@ export default function AboutUsContent() {
               <div className="flex items-center gap-2.5">
                 <MStripes />
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold italic tracking-tight text-gray-950 leading-tight">
-                  The Story Behind Btech BMW Service
+                  The Story Behind BTech BMW Service
                 </h2>
               </div>
               <div className="w-14 h-1 bg-[#e31e24] mt-3 rounded-full" />
@@ -101,7 +101,7 @@ export default function AboutUsContent() {
                   with an opportunity that turns into something much greater.
                 </p>
                 <p>
-                  For Brian Ingram, the story behind Btech BMW Service began
+                  For Brian Ingram, the story behind BTech BMW Service began
                   more than 30 years ago with an opportunity to work on a 1974
                   BMW 2002.
                 </p>
@@ -119,7 +119,7 @@ export default function AboutUsContent() {
                 </p>
                 <p>
                   In April 2026, after years of working at the same facility,
-                  Brian assumed ownership. Today, Btech BMW Service represents
+                  Brian assumed ownership. Today, BTech BMW Service represents
                   the continuation of that journey, bringing together
                   established experience, specialized knowledge and a genuine
                   appreciation for the vehicles that started it all.
@@ -168,7 +168,7 @@ export default function AboutUsContent() {
                 </p>
                 <p>
                   Today, that practical experience continues to shape the way
-                  Btech BMW Service approaches maintenance, diagnostics and
+                  BTech BMW Service approaches maintenance, diagnostics and
                   mechanical repair.
                 </p>
               </div>
@@ -186,7 +186,7 @@ export default function AboutUsContent() {
                 <div className="relative z-10 overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(13,34,64,0.18)] border border-gray-200">
                   <Image
                     src="/images/about-brian.png"
-                    alt="Brian Ingram, Owner of Btech BMW Service"
+                    alt="Brian Ingram, Owner of BTech BMW Service"
                     width={800}
                     height={1000}
                     className="w-full h-auto max-h-[480px] object-cover object-top"
@@ -276,7 +276,7 @@ export default function AboutUsContent() {
                   new chapter for the Sacramento workshop.
                 </p>
                 <p>
-                  Rather than beginning from scratch, Btech BMW Service builds
+                  Rather than beginning from scratch, BTech BMW Service builds
                   on years of practical automotive experience and familiarity
                   with the facility&apos;s BMW-focused operations.
                 </p>
@@ -376,7 +376,7 @@ export default function AboutUsContent() {
                   performing the work and the components used.
                 </p>
                 <p>
-                  At Btech BMW Service, we prioritize OEM and high-quality
+                  At BTech BMW Service, we prioritize OEM and high-quality
                   replacement parts suited to the vehicle&apos;s requirements.
                 </p>
                 <p>
@@ -516,7 +516,7 @@ export default function AboutUsContent() {
               vehicle and help maintain what makes it special.
             </p>
             <p className="mt-3 text-sm sm:text-base font-bold text-[#00c8ff]">
-              Btech BMW Service – Sacramento, California
+              BTech BMW Service – Sacramento, California
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

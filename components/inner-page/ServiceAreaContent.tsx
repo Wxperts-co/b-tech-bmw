@@ -68,7 +68,7 @@ const regionalCities = [
 
 const serviceAreaFaqs = [
   {
-    question: "Where is Btech BMW Service located?",
+    question: "Where is BTech BMW Service located?",
     answer:
       "Our workshop is located at 7500 14th Ave #8, Sacramento, California.",
   },
@@ -146,7 +146,7 @@ export default function ServiceAreaContent() {
                   your ownership experience.
                 </p>
                 <p>
-                  At Btech BMW Service, our exclusive BMW focus and more than 30
+                  At BTech BMW Service, our exclusive BMW focus and more than 30
                   years of specialized experience attract vehicle owners from
                   Sacramento and well beyond the surrounding region.
                 </p>
@@ -403,7 +403,7 @@ export default function ServiceAreaContent() {
                 <div className="w-14 h-1 bg-[#e31e24] mt-3 rounded-full" />
                 <div className="mt-4 space-y-3 text-sm sm:text-base text-gray-200 leading-relaxed">
                   <p>
-                    Btech BMW Service has also developed relationships with BMW
+                    BTech BMW Service has also developed relationships with BMW
                     owners traveling from outside California, including Arizona
                     and Oregon.
                   </p>
@@ -522,7 +522,7 @@ export default function ServiceAreaContent() {
                 expertise appropriate to your vehicle.
               </p>
               <p>
-                Contact Btech BMW Service and discover why BMW owners from
+                Contact BTech BMW Service and discover why BMW owners from
                 across the region choose specialized care.
               </p>
             </div>

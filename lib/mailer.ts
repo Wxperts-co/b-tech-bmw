@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import type { AppointmentFormInput, ContactFormInput } from "./form-schemas";
 
-const BUSINESS_NAME = "Btech BMW Service & Repair";
+const BUSINESS_NAME = "BTech BMW Service & Repair";
 
 function escapeHtml(value: string): string {
   return value
@@ -227,9 +227,9 @@ export async function sendContactFormEmails(data: ContactFormInput) {
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
         ${buildRowsHtml([
-          { label: "Service Needed", value: data.service },
-          { label: "Your Message", value: data.message },
-        ])}
+      { label: "Service Needed", value: data.service },
+      { label: "Your Message", value: data.message },
+    ])}
       </table>
       <div style="margin-top:24px;text-align:center;">
         <a href="tel:9169558735" style="display:inline-block;padding:12px 24px;background-color:#0070c0;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;">
@@ -311,11 +311,11 @@ export async function sendAppointmentFormEmails(data: AppointmentFormInput) {
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
         ${buildRowsHtml([
-          { label: "BMW Model", value: data.model },
-          { label: "Service Needed", value: data.service },
-          { label: "Preferred Date", value: data.date },
-          { label: "Preferred Time", value: data.time },
-        ])}
+      { label: "BMW Model", value: data.model },
+      { label: "Service Needed", value: data.service },
+      { label: "Preferred Date", value: data.date },
+      { label: "Preferred Time", value: data.time },
+    ])}
       </table>
       <div style="margin-top:24px;text-align:center;">
         <a href="tel:9169558735" style="display:inline-block;padding:12px 24px;background-color:#e30613;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;">

@@ -72,7 +72,7 @@ export default function HeroIntroSection() {
                 goes on beneath the hood.
               </p>
               <p className="text-white font-semibold">
-                At Btech BMW Service, BMWs are not simply one of the many
+                At BTech BMW Service, BMWs are not simply one of the many
                 automotive brands we work on. They are the reason we do what we
                 do.
               </p>

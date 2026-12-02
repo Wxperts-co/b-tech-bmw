@@ -160,7 +160,7 @@ export default function ServiceSection() {
           <div className="hidden lg:block absolute left-0 top-0 pointer-events-none">
             <Image
               src="/images/bmw-logo.png"
-              alt="Btech BMW Service Shield"
+              alt="BTech BMW Service Shield"
               width={1167}
               height={1072}
               sizes="120px"

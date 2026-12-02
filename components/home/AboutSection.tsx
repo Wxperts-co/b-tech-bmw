@@ -41,7 +41,7 @@ export default function AboutSection() {
                 profession.
               </p>
               <p>
-                Brian Ingram, owner of Btech BMW Service, brings more than 30
+                Brian Ingram, owner of BTech BMW Service, brings more than 30
                 years of hands-on BMW experience to the Sacramento workshop.
                 Having worked at the facility for decades before assuming
                 ownership in April 2026, Brian continues to build on its
@@ -70,7 +70,7 @@ export default function AboutSection() {
             <div className="relative w-full">
               <Image
                 src="/images/about-right.png"
-                alt="Btech BMW Service workshop and technician"
+                alt="BTech BMW Service workshop and technician"
                 width={1593}
                 height={987}
                 priority

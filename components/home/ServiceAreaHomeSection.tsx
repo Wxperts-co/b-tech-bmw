@@ -57,7 +57,7 @@ export default function ServiceAreaHomeSection() {
 
             <div className="mt-5 space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
               <p>
-                Located on 14th Avenue in Sacramento, Btech BMW Service welcomes
+                Located on 14th Avenue in Sacramento, BTech BMW Service welcomes
                 local drivers and BMW enthusiasts from farther afield.
               </p>
               <p>

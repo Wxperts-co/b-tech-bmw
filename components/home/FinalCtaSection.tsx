@@ -33,7 +33,7 @@ export default function FinalCtaSection() {
 
           <p className="mt-5 text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
             Whether your vehicle requires routine servicing or attention to a
-            complex mechanical issue, Btech BMW Service is ready to assist.
+            complex mechanical issue, BTech BMW Service is ready to assist.
           </p>
 
           {/* Centered Contact Capsules */}

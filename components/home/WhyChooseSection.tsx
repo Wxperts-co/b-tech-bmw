@@ -61,7 +61,7 @@ export default function WhyChooseSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black italic tracking-tight text-white">
-            Why Choose Btech BMW Service?
+            Why Choose BTech BMW Service?
           </h2>
 
           <div className="w-16 h-[3.5px] bg-[#E30613] mt-3.5 rounded-full" />

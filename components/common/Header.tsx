@@ -46,7 +46,7 @@ export default function Header() {
             <div className="relative h-20 sm:h-24 md:h-[115px] lg:h-[135px] xl:h-[148px] w-auto flex items-center justify-center drop-shadow-[0_8px_28px_rgba(0,0,0,0.95)] group-hover:scale-[1.03] transition-all duration-300">
               <Image
                 src="/images/bmw-logo.png"
-                alt="Btech BMW Service Shield Emblem"
+                alt="BTech BMW Service Shield Emblem"
                 width={1167}
                 height={1072}
                 priority

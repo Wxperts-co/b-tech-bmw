@@ -20,7 +20,7 @@ import { buildPageMetadata, STATIC_PAGE_SEO } from "@/lib/seo";
 
 const homeFaqs = [
   {
-    question: "Is Btech BMW Service an independent BMW repair shop?",
+    question: "Is BTech BMW Service an independent BMW repair shop?",
     answer:
       "Yes. We specialize in independent BMW maintenance, diagnostics and mechanical repairs.",
   },

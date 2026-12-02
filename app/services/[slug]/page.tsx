@@ -61,7 +61,7 @@ export async function generateMetadata({
 
   const seo = SERVICE_SEO[service.slug];
   return buildPageMetadata({
-    title: seo?.title || `${service.title} | Btech BMW`,
+    title: seo?.title || `${service.title} | BTech BMW`,
     description: seo?.description || service.heroDescription,
     path: `/services/${service.slug}`,
     image: service.image,

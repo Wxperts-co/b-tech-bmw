@@ -13,7 +13,7 @@ import { buildPageMetadata, SITE_URL, STATIC_PAGE_SEO } from "@/lib/seo";
 
 const serviceAreaFaqs = [
   {
-    question: "Where is Btech BMW Service located?",
+    question: "Where is BTech BMW Service located?",
     answer:
       "Our workshop is located at 7500 14th Ave #8, Sacramento, California.",
   },

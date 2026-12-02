@@ -75,7 +75,7 @@ export default function GallerySection() {
       <div className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <Image
           src="/images/gallery-bg-1.jpg"
-          alt="Btech BMW Service Gallery Background"
+          alt="BTech BMW Service Gallery Background"
           fill
           unoptimized
           className="object-cover object-top w-full h-full"
@@ -165,7 +165,7 @@ export default function GallerySection() {
                     className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                   />
 
-                  
+
                 </div>
               </div>
             </div>
@@ -214,7 +214,7 @@ export default function GallerySection() {
               unoptimized
               className="w-full h-auto max-h-[80vh] object-contain"
             />
-           
+
           </div>
         </div>
       )}
