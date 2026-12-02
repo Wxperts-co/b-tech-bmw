@@ -106,7 +106,7 @@ export default function GalleryContent() {
             </div>
 
             <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold italic tracking-tight text-gray-950">
-              Inside Btech BMW Service
+              Inside BTech BMW Service
             </h2>
             <div className="w-16 h-1 bg-[#e31e24] mx-auto mt-3 rounded-full" />
 

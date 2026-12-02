@@ -9,6 +9,7 @@ export interface PageSeoConfig {
   path: string;
   image: string;
   imageAlt: string;
+  keywords?: string[];
 }
 
 export function buildPageMetadata(config: PageSeoConfig): Metadata {
@@ -20,8 +21,11 @@ export function buildPageMetadata(config: PageSeoConfig): Metadata {
       absolute: config.title,
     },
     description: config.description,
+    ...(config.keywords && config.keywords.length > 0
+      ? { keywords: config.keywords }
+      : {}),
     alternates: {
-      canonical: config.path,
+      canonical: fullUrl,
     },
     openGraph: {
       type: "website",
@@ -50,15 +54,29 @@ export function buildPageMetadata(config: PageSeoConfig): Metadata {
 
 export const STATIC_PAGE_SEO: Record<string, PageSeoConfig> = {
   home: {
-    title: "Independent BMW Repair in Sacramento, CA | Btech BMW",
+    title: "Repair & Maintenance in Sacramento, CA | BTech BMW Service",
     description:
-      "Independent BMW maintenance, diagnostics and mechanical repair in Sacramento, CA. Over 30 years of BMW experience. Call (916) 955-8735.",
+      "BTech BMW Service delivers expert repairs and maintenance in Sacramento, backed by 30+ years’ experience, BAR certification, OEM-quality parts, and advanced diagnostics.",
+    keywords: [
+      "BMW repair in Sacramento, CA",
+      "BMW Maintenance Service Sacramento, CA",
+      "BMW service in Sacramento, CA",
+      "BMW service centre in Sacramento, CA",
+      "BMW mechanic in Sacramento, CA",
+      "BMW engine repair in Sacramento, CA",
+      "BMW Workshop in Sacramento, CA",
+      "BMW car service near me",
+      "Affordable BMW service in Sacramento, CA",
+      "BMW Service cost Sacramento, CA",
+      "BMW car mechanic",
+      "BMW engine repair",
+    ],
     path: "/",
     image: "/images/hero-poster.jpg",
     imageAlt: "Btech BMW Service independent BMW workshop in Sacramento, CA",
   },
   about: {
-    title: "About Brian Ingram & Btech BMW | Sacramento, CA",
+    title: "About-us -BTech BMW Service | Specialist Workshop Sacramento",
     description:
       "Meet owner Brian Ingram with 30+ years of BMW repair and restoration experience in Sacramento, CA. Independent BMW specialist since 1974 2002 work.",
     path: "/about-us",
@@ -66,15 +84,15 @@ export const STATIC_PAGE_SEO: Record<string, PageSeoConfig> = {
     imageAlt: "Brian Ingram, owner of Btech BMW Service in Sacramento, CA",
   },
   contact: {
-    title: "Contact Btech BMW | Sacramento BMW Service Center",
+    title: "Contact BTech BMW | Sacramento BMW Service Center",
     description:
-      "Contact Btech BMW Service at 7500 14th Ave #8 in Sacramento, CA. Call (916) 955-8735 or message us Mon–Fri 6 AM–1 PM by appointment.",
+      "Contact BTech BMW Service at 7500 14th Ave #8 in Sacramento, CA. Call (916) 955-8735 or message us Mon–Fri 6 AM–1 PM by appointment.",
     path: "/contact-us",
     image: "/images/contact-us-bg.jpg",
     imageAlt: "Contact Btech BMW Service in Sacramento, California",
   },
   book: {
-    title: "Book BMW Service Appointment | Sacramento | Btech BMW",
+    title: "Book BMW Service Appointment | Sacramento | BTech BMW",
     description:
       "Schedule your BMW maintenance, diagnostics or repair appointment in Sacramento, CA. Open Mon–Fri 6 AM–1 PM by appointment. Call (916) 955-8735.",
     path: "/book-appointment",
@@ -82,17 +100,17 @@ export const STATIC_PAGE_SEO: Record<string, PageSeoConfig> = {
     imageAlt: "Schedule a BMW service appointment in Sacramento, CA",
   },
   serviceArea: {
-    title: "BMW Service Area in Sacramento & Beyond | Btech BMW",
+    title: "Service Area- BMW Service Centre Sacramento, CA | BTech BMW",
     description:
-      "Independent BMW repair in Sacramento, Elk Grove, Roseville, Folsom, Rancho Cordova, the Bay Area, Arizona and Oregon. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA serves surrounding areas with expert BMW maintenance, diagnostics, and repairs—schedule your service appointment today.",
     path: "/service-area",
     image: "/images/about-sacramento-bridge.jpg",
     imageAlt: "Sacramento Tower Bridge and Greater Sacramento BMW service area",
   },
   gallery: {
-    title: "BMW Repair & Service Gallery | Sacramento | Btech BMW",
+    title: "Gallery-BMW Car Service in Sacramento, CA | BTech BMW",
     description:
-      "Inside our Sacramento BMW workshop: engine repairs, M brakes, diagnostics, suspension and transmission work. Independent BMW care.",
+      "BTech BMW Service in Sacramento, CA provides reliable BMW car service, routine maintenance, diagnostics, and repairs—schedule your appointment today.",
     path: "/gallery",
     image: "/images/gallery/1.jpg",
     imageAlt: "BMW engine bay service at Btech BMW Service in Sacramento",
@@ -106,9 +124,9 @@ export const STATIC_PAGE_SEO: Record<string, PageSeoConfig> = {
     imageAlt: "Comprehensive BMW repair and maintenance in Sacramento, CA",
   },
   modelsHub: {
-    title: "BMW Models We Service in Sacramento | Btech BMW",
+    title: "Affordable BMW Models Service in Sacramento, CA | BTech BMW",
     description:
-      "Specialized service for BMW M Series, X Series, 3/5/7 Series sedans, coupes and classic BMWs in Sacramento, CA. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA offers affordable maintenance for sedans, coupes, Gran Coupes, M Series, and classics—book today.",
     path: "/models",
     image: "/images/models/bmw-lineup.jpg",
     imageAlt: "BMW models serviced at Btech BMW Service in Sacramento, CA",
@@ -128,63 +146,63 @@ export const SERVICE_SEO: Record<
   { title: string; description: string; imageAlt: string }
 > = {
   "oil-change-routine-maintenance": {
-    title: "BMW Oil Change & Maintenance in Sacramento | Btech BMW",
+    title: "Oil Change & Maintenance in Sacramento, CA | BTech BMW Service",
     description:
-      "BMW-approved synthetic oil, OEM filters and a multi-point inspection. Independent BMW specialist in Sacramento. Call (916) 955-8735 or book online.",
+      "BTech BMW Service in Sacramento, CA provides expert oil changes and scheduled maintenance to keep your vehicle running smoothly—book today.",
     imageAlt: "BMW synthetic oil change in Sacramento, CA",
   },
   "engine-repair-overhaul": {
-    title: "BMW Engine Repair & Overhaul in Sacramento | Btech BMW",
+    title: "Engine Repair &Overhaul in Sacramento, CA | BTech BMW Service",
     description:
-      "BMW oil leaks, timing, gasket repairs and complete engine overhauls in Sacramento, CA. Over 30 years of BMW experience. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA delivers expert engine repair and complete overhauls to restore peak performance—book your appointment today.",
     imageAlt: "BMW engine repair and overhaul in Sacramento, CA",
   },
   "transmission-service-repair": {
-    title: "BMW Transmission Service in Sacramento | Btech BMW",
+    title: "Transmission Service & Repair in Sacramento, CA | BTech BMW",
     description:
-      "Automatic, DCT and manual BMW transmission fluid service, diagnostics and repair in Sacramento, CA. Independent BMW shop. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA provides specialized transmission maintenance and repair for smooth, reliable shifting—schedule your transmission service today.",
     imageAlt: "BMW transmission service and repair in Sacramento, CA",
   },
   "brake-service-replacement": {
-    title: "BMW Brake Service & Repair in Sacramento | Btech BMW",
+    title: "Brake Service & Replacement in Sacramento, CA | BTech BMW",
     description:
-      "BMW brake pad, rotor, wear sensor and fluid service in Sacramento, CA. Independent BMW specialist for safe stopping. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA delivers expert brake service and pad replacement for safe stopping—book a brake inspection today.",
     imageAlt: "BMW brake rotor and caliper service in Sacramento, CA",
   },
   "suspension-steering-repair": {
-    title: "BMW Suspension & Steering in Sacramento | Btech BMW",
+    title: "Suspension & Steering Repair in Sacramento, CA | BTech BMW",
     description:
-      "BMW control arms, struts, shocks, tie rods and steering repair in Sacramento, CA. Restore BMW handling and ride quality. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA provides expert suspension and steering repair for precise handling and comfort—schedule suspension service today.",
     imageAlt: "BMW suspension and steering repair in Sacramento, CA",
   },
   "bmw-diagnostics": {
-    title: "BMW Diagnostics & Check Engine Light | Sacramento",
+    title: "BMW Diagnostics in Sacramento, CA | BTech BMW Service",
     description:
-      "BMW-specific diagnostics for warning lights, drivability and electrical faults. Sacramento independent shop. Book online.",
+      "BTech BMW Service in Sacramento, CA offers advanced BMW diagnostics using factory-grade tools to pinpoint issues accurately—schedule your diagnostic today.",
     imageAlt: "BMW computer diagnostics in Sacramento, CA",
   },
   "cooling-system-service": {
-    title: "BMW Cooling System Repair in Sacramento | Btech BMW",
+    title: "Cooling System Service in Sacramento, CA | BTech BMW",
     description:
-      "BMW water pumps, thermostats, radiators, expansion tanks and coolant leak repair in Sacramento, CA. Independent BMW shop. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA provides expert cooling system service and repair to prevent overheating—request your service today.",
     imageAlt: "BMW cooling system radiator and fan repair in Sacramento, CA",
   },
   "electrical-system-repair": {
-    title: "BMW Electrical Repair in Sacramento | Btech BMW",
+    title: "Electrical System Repair in Sacramento, CA | BTech BMW Service",
     description:
-      "BMW battery registration, alternators, starters, parasitic draw and module troubleshooting in Sacramento, CA. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA offers expert electrical system diagnostics and repair to resolve complex faults—diagnose your issue today.",
     imageAlt: "BMW electrical system and alternator repair in Sacramento, CA",
   },
   "exhaust-system-service": {
-    title: "BMW Exhaust Repair in Sacramento | Btech BMW Service",
+    title: "Exhaust Repair in Sacramento, CA| BTech BMW Service",
     description:
-      "Exhaust leaks, O2 sensors, flex pipes and catalytic converter work on BMWs. Independent Sacramento shop. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA provides expert exhaust system repair and emissions service for optimal performance—schedule your appointment today.",
     imageAlt: "BMW exhaust system service in Sacramento, CA",
   },
   "general-repair-maintenance": {
-    title: "General BMW Repair & Maintenance | Sacramento | Btech BMW",
+    title: "General Repair and Maintenance Sacramento, CA | BTech BMW",
     description:
-      "Scheduled BMW maintenance, fluid leaks, tune-ups and mechanical repairs for classic and modern BMWs in Sacramento, CA. Call (916) 955-8735.",
+      "BTech BMW Service in Sacramento, CA provides reliable general repair and scheduled maintenance with OEM-quality parts and 30+ years of BMW expertise.",
     imageAlt: "General BMW maintenance and repair in Sacramento, CA",
   },
 };

@@ -103,7 +103,7 @@ export default function ServiceAreaContent() {
     <>
       {/* 1. Shared Dark Breadcrumb Banner (/images/breadcrumb-bg.jpg) */}
       <Breadcrum
-        title="Specialized BMW Service in Sacramento and Beyond"
+        title="Specialized BMW Service in Sacramento and Beyond."
         description="Trusted BMW Expertise Worth the Journey"
         items={[{ label: "Service Area" }]}
       />
