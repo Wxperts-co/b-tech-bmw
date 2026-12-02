@@ -11,8 +11,9 @@ import {
   getBreadcrumbSchema,
   getFaqSchema,
   getServiceSchema,
+  getWebPageSchema,
 } from "@/lib/schema";
-import { buildPageMetadata, SERVICE_SEO } from "@/lib/seo";
+import { buildPageMetadata, SERVICE_SEO, SITE_URL } from "@/lib/seo";
 
 const serviceFaqs = [
   {
@@ -80,19 +81,31 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const seo = SERVICE_SEO[service.slug];
+  const servicePath = `/services/${service.slug}`;
+
   return (
     <>
       <JsonLd
         data={[
+          getWebPageSchema({
+            title: seo?.title || service.title,
+            description: seo?.description || service.heroDescription,
+            path: servicePath,
+            image: service.image,
+            mainEntityId: `${SITE_URL}${servicePath}#service`,
+          }),
           getServiceSchema({
             name: service.title,
-            description: service.heroDescription,
-            path: `/services/${service.slug}`,
+            description: seo?.description || service.heroDescription,
+            path: servicePath,
+            image: service.image,
+            includes: service.includes,
           }),
           getBreadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
-            { name: service.title, path: `/services/${service.slug}` },
+            { name: service.title, path: servicePath },
           ]),
           getFaqSchema(
             service.faqs && service.faqs.length > 0 ? service.faqs : serviceFaqs

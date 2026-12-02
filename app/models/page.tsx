@@ -4,7 +4,11 @@ import Breadcrum from "@/components/common/Breadcrum";
 import BmwModelsSection from "@/components/home/BmwModelsSection";
 import Footer from "@/components/common/Footer";
 import JsonLd from "@/components/common/JsonLd";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import {
+  getBreadcrumbSchema,
+  getModelsItemListSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
 import { buildPageMetadata, STATIC_PAGE_SEO } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata(STATIC_PAGE_SEO.modelsHub);
@@ -13,10 +17,20 @@ export default function ModelsHubPage() {
   return (
     <>
       <JsonLd
-        data={getBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "BMW Models", path: "/models" },
-        ])}
+        data={[
+          getWebPageSchema({
+            title: STATIC_PAGE_SEO.modelsHub.title,
+            description: STATIC_PAGE_SEO.modelsHub.description,
+            path: "/models",
+            image: STATIC_PAGE_SEO.modelsHub.image,
+            type: "CollectionPage",
+          }),
+          getModelsItemListSchema(),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "BMW Models", path: "/models" },
+          ]),
+        ]}
       />
       <Header />
       <main>

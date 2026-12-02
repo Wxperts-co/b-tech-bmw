@@ -11,7 +11,11 @@ import FaqSection from "@/components/home/FaqSection";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import Footer from "@/components/common/Footer";
 import JsonLd from "@/components/common/JsonLd";
-import { getFaqSchema } from "@/lib/schema";
+import {
+  getFaqSchema,
+  getServicesItemListSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
 import { buildPageMetadata, STATIC_PAGE_SEO } from "@/lib/seo";
 
 const homeFaqs = [
@@ -41,7 +45,18 @@ export const metadata: Metadata = buildPageMetadata(STATIC_PAGE_SEO.home);
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full bg-black text-white scroll-smooth selection:bg-[#00c8ff] selection:text-black">
-      <JsonLd data={getFaqSchema(homeFaqs)} />
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            title: STATIC_PAGE_SEO.home.title,
+            description: STATIC_PAGE_SEO.home.description,
+            path: "/",
+            image: STATIC_PAGE_SEO.home.image,
+          }),
+          getServicesItemListSchema(),
+          getFaqSchema(homeFaqs),
+        ]}
+      />
       <Header />
       <main className="relative w-full">
         {/* Full-viewport Hero Section with background video and service slider */}

@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { SITE_URL, BUSINESS_NAME } from "@/lib/seo";
 import JsonLd from "@/components/common/JsonLd";
-import { getAutoRepairSchema } from "@/lib/schema";
+import { getAutoRepairSchema, getWebSiteSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -72,7 +72,7 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
-        <JsonLd data={getAutoRepairSchema()} />
+        <JsonLd data={[getAutoRepairSchema(), getWebSiteSchema()]} />
         {children}
       </body>
     </html>

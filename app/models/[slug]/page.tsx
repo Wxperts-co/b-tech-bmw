@@ -7,8 +7,13 @@ import BmwModelDetailContent, {
 } from "@/components/inner-page/BmwModelDetailContent";
 import modelsData from "@/data/models.json";
 import JsonLd from "@/components/common/JsonLd";
-import { getBreadcrumbSchema, getFaqSchema } from "@/lib/schema";
-import { buildPageMetadata, MODEL_SEO } from "@/lib/seo";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getServiceSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
+import { buildPageMetadata, MODEL_SEO, SITE_URL } from "@/lib/seo";
 
 const modelFaqs = [
   {
@@ -72,14 +77,31 @@ export default async function BmwModelDetailPage({
     notFound();
   }
 
+  const seo = MODEL_SEO[model.slug];
+  const modelPath = `/models/${model.slug}`;
+
   return (
     <>
       <JsonLd
         data={[
+          getWebPageSchema({
+            title: seo?.title || model.heroTitle,
+            description: seo?.description || model.heroDescription,
+            path: modelPath,
+            image: model.image,
+            mainEntityId: `${SITE_URL}${modelPath}#service`,
+          }),
+          getServiceSchema({
+            name: `${model.title} Service & Repair`,
+            description: seo?.description || model.heroDescription,
+            path: modelPath,
+            image: model.image,
+            includes: model.highlights.map((item) => item.label),
+          }),
           getBreadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "BMW Models", path: "/models" },
-            { name: model.title, path: `/models/${model.slug}` },
+            { name: model.title, path: modelPath },
           ]),
           getFaqSchema(modelFaqs),
         ]}

@@ -3,8 +3,13 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import ServiceAreaContent from "@/components/inner-page/ServiceAreaContent";
 import JsonLd from "@/components/common/JsonLd";
-import { getBreadcrumbSchema, getFaqSchema } from "@/lib/schema";
-import { buildPageMetadata, STATIC_PAGE_SEO } from "@/lib/seo";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getServiceSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
+import { buildPageMetadata, SITE_URL, STATIC_PAGE_SEO } from "@/lib/seo";
 
 const serviceAreaFaqs = [
   {
@@ -35,6 +40,20 @@ export default function ServiceAreaPage() {
     <>
       <JsonLd
         data={[
+          getWebPageSchema({
+            title: STATIC_PAGE_SEO.serviceArea.title,
+            description: STATIC_PAGE_SEO.serviceArea.description,
+            path: "/service-area",
+            image: STATIC_PAGE_SEO.serviceArea.image,
+            mainEntityId: `${SITE_URL}/service-area#service`,
+          }),
+          getServiceSchema({
+            name: "Regional BMW Service & Repair in Sacramento & Beyond",
+            description: STATIC_PAGE_SEO.serviceArea.description,
+            path: "/service-area",
+            image: STATIC_PAGE_SEO.serviceArea.image,
+            extendedArea: true,
+          }),
           getBreadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Service Area", path: "/service-area" },
