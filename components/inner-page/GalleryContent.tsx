@@ -71,6 +71,20 @@ const galleryCards: GalleryPhotoCard[] = [
     spanClass: "lg:col-span-4",
     heightClass: "h-64 sm:h-72 lg:h-[350px]",
   },
+  {
+    id: "workshop-lift-bay",
+    src: "/images/gallery/9.jpg",
+    alt: "BMW 6 Series and 750i on Workshop Hydraulic Lift",
+    spanClass: "lg:col-span-6",
+    heightClass: "h-80 sm:h-96 lg:h-[400px] xl:h-[410px]",
+  },
+  {
+    id: "workshop-service-bays",
+    src: "/images/gallery/10.jpg",
+    alt: "Btech BMW Service Sacramento Workshop Bays and Lifts",
+    spanClass: "lg:col-span-6",
+    heightClass: "h-80 sm:h-96 lg:h-[400px] xl:h-[410px]",
+  },
 ];
 
 function MStripes({ className = "" }: { className?: string }) {

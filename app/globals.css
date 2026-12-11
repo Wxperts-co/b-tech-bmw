@@ -568,6 +568,9 @@
   .h-72 {
     height: calc(var(--spacing) * 72);
   }
+  .h-80 {
+    height: calc(var(--spacing) * 80);
+  }
   .h-\[1\.5px\] {
     height: 1.5px;
   }
@@ -3267,6 +3270,9 @@
     .sm\:h-80 {
       height: calc(var(--spacing) * 80);
     }
+    .sm\:h-96 {
+      height: calc(var(--spacing) * 96);
+    }
     .sm\:min-h-\[360px\] {
       min-height: 360px;
     }
@@ -3655,6 +3661,9 @@
     .lg\:h-\[420px\] {
       height: 420px;
     }
+    .lg\:h-\[540px\] {
+      height: 540px;
+    }
     .lg\:min-h-\[400px\] {
       min-height: 400px;
     }
@@ -3851,6 +3860,9 @@
     }
     .xl\:h-\[148px\] {
       height: 148px;
+    }
+    .xl\:h-\[600px\] {
+      height: 600px;
     }
     .xl\:w-\[54\%\] {
       width: 54%;
