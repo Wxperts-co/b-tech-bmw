@@ -138,7 +138,7 @@ export default function ServiceSection() {
   return (
     <section
       id="services"
-      className="relative w-full bg-[#030914] text-white py-10 sm:py-14 lg:py-16 overflow-hidden border-t border-white/10 select-none"
+      className="relative w-full bg-[#030914] text-white py-10 sm:py-14 lg:py-16 overflow-hidden border-t border-white/10"
     >
       {/* Exact Studio Background Image: /images/service-section-bg-1.jpg */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0" aria-hidden="true">

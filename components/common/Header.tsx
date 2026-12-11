@@ -30,7 +30,7 @@ export default function Header() {
   const isContact = pathname === "/contact-us";
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 select-none bg-gradient-to-b from-black/98 via-slate-950/90 to-transparent backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+    <header className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/98 via-slate-950/90 to-transparent backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
       {/* Ambient Cyber Blue Backlight Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_40%_at_50%_0%,rgba(0,136,206,0.12),transparent)] pointer-events-none" />
 
@@ -63,10 +63,15 @@ export default function Header() {
               {/* Desktop / Tablet View (>= sm): Centered in Top Header */}
               <div className="hidden sm:flex items-center justify-center flex-1 gap-2.5 lg:gap-3.5 font-medium text-center xl:pr-[160px] 2xl:pr-[190px]">
                 {/* Address Capsule */}
-                <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-sky-400/40 text-gray-200 hover:text-white transition-all whitespace-nowrap shadow-sm text-xs">
+                <a
+                  href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-sky-400/40 text-gray-200 hover:text-white transition-all whitespace-nowrap shadow-sm text-xs"
+                >
                   <MapPin className="w-3.5 h-3.5 text-[#00c8ff] shrink-0" />
                   <span>7500 14th Ave #8, Sacramento, CA 95820</span>
-                </div>
+                </a>
 
                 {/* Phone Hotline Capsule */}
                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/[0.08] border border-sky-400/30 text-white shadow-[0_0_12px_rgba(0,180,255,0.15)] whitespace-nowrap text-xs">
@@ -369,7 +374,14 @@ export default function Header() {
               <div className="text-xs text-gray-300 space-y-2 pt-2">
                 <div className="flex items-start gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#00c8ff] shrink-0 mt-0.5" />
-                  <span>7500 14th Ave #8, Sacramento, CA 95820</span>
+                  <a
+                    href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-100 hover:text-[#00c8ff] transition-colors"
+                  >
+                    7500 14th Ave #8, Sacramento, CA 95820
+                  </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#00c8ff] shrink-0" />

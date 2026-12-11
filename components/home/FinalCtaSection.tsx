@@ -46,10 +46,15 @@ export default function FinalCtaSection() {
               <span>Call: (916) 955-8735</span>
             </a>
 
-            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-gray-200 shadow-sm">
+            <a
+              href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-gray-200 hover:border-[#0072CE] shadow-sm hover:text-[#0072CE] transition-colors"
+            >
               <MapPin className="w-4 h-4 text-[#0072CE] shrink-0" />
               <span>Visit: 7500 14th Ave #8, Sacramento, CA 95820</span>
-            </div>
+            </a>
           </div>
 
           <div className="mt-8">

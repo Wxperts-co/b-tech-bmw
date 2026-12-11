@@ -195,8 +195,15 @@ export default function ServiceAreaContent() {
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-[#0070c0] shrink-0 mt-0.5" />
                     <span>
-                      <strong>Address:</strong> 7500 14th Ave #8, Sacramento, CA
-                      95820
+                      <strong>Address:</strong>{" "}
+                      <a
+                        href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#005596] hover:underline"
+                      >
+                        7500 14th Ave #8, Sacramento, CA 95820
+                      </a>
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -240,7 +247,7 @@ export default function ServiceAreaContent() {
 
                 <div className="mt-4">
                   <a
-                    href="https://maps.google.com/?q=7500+14th+Ave+%238,+Sacramento,+CA+95820"
+                    href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#060d1b] hover:bg-[#0d1a33] text-white text-xs font-bold transition-colors"

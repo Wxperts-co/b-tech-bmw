@@ -59,7 +59,7 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative w-full bg-gradient-to-b from-[#040f20] via-[#061830] to-[#030b18] text-white pt-12 sm:pt-16 lg:pt-36 pb-28 sm:pb-32 overflow-hidden border-t border-white/10 select-none"
+      className="relative w-full bg-gradient-to-b from-[#040f20] via-[#061830] to-[#030b18] text-white pt-12 sm:pt-16 lg:pt-36 pb-28 sm:pb-32 overflow-hidden border-t border-white/10"
     >
       {/* Mobile / Tablet Dark Studio Ambient Accents (< lg) */}
       <div className="lg:hidden absolute inset-0 pointer-events-none select-none z-0">

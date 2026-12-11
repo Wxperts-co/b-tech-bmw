@@ -46,11 +46,16 @@ export default function ContactUsContent() {
                 <h2 className="text-base font-extrabold text-gray-950">
                   Our Location
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <a
+                  href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-xs sm:text-sm text-gray-600 hover:text-[#0070c0] transition-colors leading-relaxed"
+                >
                   7500 14th Ave #8,
                   <br />
                   Sacramento, CA 95820
-                </p>
+                </a>
               </div>
             </div>
 

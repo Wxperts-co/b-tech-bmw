@@ -485,7 +485,7 @@ export default function HeroSection() {
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUpOrLeave}
                 onMouseLeave={handleMouseUpOrLeave}
-                className="flex items-stretch gap-2 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-1.5 px-0.5 cursor-grab active:cursor-grabbing select-none"
+                className="flex items-stretch gap-2 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-1.5 px-0.5 cursor-grab active:cursor-grabbing"
               >
                 {servicesList.map((service, index) => (
                   <div

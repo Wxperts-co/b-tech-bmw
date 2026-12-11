@@ -13,10 +13,15 @@ export default function ServiceAreaHomeSection() {
           {/* Left: Sacramento Location Visual + Automotive Image */}
           <div className="lg:col-span-6">
             <div className="relative rounded-3xl bg-[#f8fafc] border border-gray-200 p-4 sm:p-6 shadow-sm overflow-hidden">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#060d1b] text-white px-4 py-2 text-xs font-bold mb-4">
+              <a
+                href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#060d1b] text-white hover:text-[#00c8ff] transition-colors px-4 py-2 text-xs font-bold mb-4"
+              >
                 <MapPin className="w-4 h-4 text-[#00c8ff] shrink-0" />
                 <span>7500 14th Ave #8, Sacramento, CA 95820</span>
-              </div>
+              </a>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                 <div className="sm:col-span-7 relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-white">

@@ -52,11 +52,16 @@ export default function BookAppointmentContent() {
                     <div className="w-10 h-10 shrink-0 rounded-full bg-sky-950/80 border border-[#00c8ff]/50 flex items-center justify-center shadow-[0_0_12px_rgba(0,200,255,0.2)]">
                       <MapPin className="w-4 h-4 text-[#00c8ff]" />
                     </div>
-                    <p className="font-semibold text-gray-100 leading-snug">
+                    <a
+                      href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-gray-100 hover:text-[#00c8ff] transition-colors leading-snug"
+                    >
                       7500 14th Ave #8,
                       <br />
                       Sacramento, CA 95820
-                    </p>
+                    </a>
                   </div>
 
                   {/* Phone */}

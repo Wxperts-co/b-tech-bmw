@@ -152,15 +152,20 @@ export default function GalleryContent() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5">
+            <a
+              href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3.5 group"
+            >
               <MapPin className="w-7 h-7 text-[#0070c0] shrink-0" />
               <div>
-                <p className="text-sm font-extrabold text-gray-950">
+                <p className="text-sm font-extrabold text-gray-950 group-hover:text-[#0070c0] transition-colors">
                   7500 14th Ave #8
                 </p>
                 <p className="text-xs text-gray-600">Sacramento, CA 95820</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>

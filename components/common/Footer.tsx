@@ -44,7 +44,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative w-full bg-[#030914] text-white select-none">
+    <footer className="relative w-full bg-[#030914] text-white">
       {/* Half-and-Half Divided Red CTA Bridge (Positioned Absolute on Top Seam between Gallery & Footer) */}
       <div className="absolute left-0 right-0 top-0 -translate-y-1/2 z-30 w-full max-w-[1920px] mx-auto px-3 sm:px-8 md:px-12 lg:px-16 xl:px-[80px] pointer-events-none">
         <div className="pointer-events-auto relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#a80010] via-[#e30613] to-[#8f000d] border border-white/25 shadow-[0_20px_50px_rgba(227,6,19,0.5),0_0_25px_rgba(0,0,0,0.65)] px-5 sm:px-8 lg:px-12 py-5 sm:py-6 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 overflow-hidden">
@@ -208,9 +208,14 @@ export default function Footer() {
                     <div className="w-9 h-9 shrink-0 rounded-full bg-sky-950/70 border border-[#00c8ff]/60 flex items-center justify-center shadow-[0_0_12px_rgba(0,200,255,0.25)]">
                       <MapPin className="w-4 h-4 text-[#00c8ff]" />
                     </div>
-                    <p className="font-semibold text-white leading-snug drop-shadow-sm">
+                    <a
+                      href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-white hover:text-[#00c8ff] transition-colors leading-snug drop-shadow-sm"
+                    >
                       7500 14th Ave #8, Sacramento, CA 95820
-                    </p>
+                    </a>
                   </div>
 
                   {/* 2. Phone Number (Single active number) */}
