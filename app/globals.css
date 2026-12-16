@@ -3714,11 +3714,20 @@
     .lg\:mb-12 {
       margin-bottom: calc(var(--spacing) * 12);
     }
+    .lg\:line-clamp-\[9\] {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 9;
+    }
     .lg\:block {
       display: block;
     }
     .lg\:hidden {
       display: none;
+    }
+    .lg\:inline-block {
+      display: inline-block;
     }
     .lg\:h-72 {
       height: calc(var(--spacing) * 72);

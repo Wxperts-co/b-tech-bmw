@@ -75,6 +75,7 @@ export default function TestimonialsSection() {
   const [cardsPerView, setCardsPerView] = useState(3);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [expandedReview, setExpandedReview] = useState<string | null>(null);
 
   useEffect(() => {
     const updateCardsPerView = () => {
@@ -233,9 +234,28 @@ export default function TestimonialsSection() {
                       />
 
                       {/* Exact Review Text */}
-                      <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                      <p
+                        className={`text-xs sm:text-sm text-gray-700 leading-relaxed ${
+                          expandedReview === review.name
+                            ? ""
+                            : "lg:line-clamp-[9]"
+                        }`}
+                      >
                         {review.text}
                       </p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedReview((prev) =>
+                            prev === review.name ? null : review.name
+                          )
+                        }
+                        className="hidden lg:inline-block mt-1.5 text-xs font-bold text-[#0072CE] hover:underline cursor-pointer"
+                      >
+                        {expandedReview === review.name
+                          ? "Show less"
+                          : "Read more"}
+                      </button>
                     </div>
 
                     {/* Reviewer Footer */}
