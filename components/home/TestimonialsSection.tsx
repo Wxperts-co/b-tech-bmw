@@ -74,6 +74,7 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
 export default function TestimonialsSection() {
   const [cardsPerView, setCardsPerView] = useState(3);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const updateCardsPerView = () => {
@@ -93,6 +94,14 @@ export default function TestimonialsSection() {
 
   const maxIndex = Math.max(0, testimonials.length - cardsPerView);
   const safeIndex = Math.min(currentIndex, maxIndex);
+
+  useEffect(() => {
+    if (isPaused || maxIndex <= 0) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, maxIndex]);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
@@ -167,7 +176,11 @@ export default function TestimonialsSection() {
         </div>
 
         {/* 3-Card Testimonial Slider */}
-        <div className="relative">
+        <div
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <div className="overflow-hidden">
             <div
               className="flex transition-transform duration-500 ease-out"
@@ -226,7 +239,7 @@ export default function TestimonialsSection() {
                     </div>
 
                     {/* Reviewer Footer */}
-                    <div className="mt-6 pt-4 border-t border-gray-100 flex items-center gap-3">
+                    <div className="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0052b4] to-[#0088CE] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
                         {review.initials}
                       </div>

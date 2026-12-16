@@ -870,6 +870,9 @@
   .justify-start {
     justify-content: flex-start;
   }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
   .gap-1 {
     gap: var(--spacing);
   }
@@ -1254,6 +1257,9 @@
   }
   .bg-\[\#00c8ff\] {
     background-color: #00c8ff;
+  }
+  .bg-\[\#1a2230\]\/90 {
+    background-color: color-mix(in oklab, #1a2230 90%, transparent);
   }
   .bg-\[\#002B7F\] {
     background-color: #002B7F;
@@ -2991,6 +2997,9 @@
     .hover\:border-\[\#00c8ff\]:hover {
       border-color: #00c8ff;
     }
+    .hover\:border-\[\#00c8ff\]\/50:hover {
+      border-color: color-mix(in oklab, #00c8ff 50%, transparent);
+    }
     .hover\:border-\[\#0070c0\]\/70:hover {
       border-color: color-mix(in oklab, #0070c0 70%, transparent);
     }
@@ -3035,6 +3044,9 @@
     }
     .hover\:bg-\[\#0072CE\]:hover {
       background-color: #0072CE;
+    }
+    .hover\:bg-\[\#222c3d\]:hover {
+      background-color: #222c3d;
     }
     .hover\:bg-black\/55:hover {
       background-color: color-mix(in srgb, #000 55%, transparent);
