@@ -147,7 +147,7 @@ export default function Footer() {
                   href="https://maps.app.goo.gl/PvAzj8jd2DfHoNi57"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#1a2230]/90 hover:bg-[#222c3d] border border-white/15 hover:border-[#00c8ff]/50 text-white text-xs sm:text-[13px] font-bold shadow-md transition-all"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#1a2230]/90 hover:bg-[#222c3d] border border-white/15 hover:border-[#00c8ff]/50 text-white text-xs sm:text-[13px] font-bold whitespace-nowrap shadow-md transition-all"
                 >
                   <svg
                     className="w-4 h-4 shrink-0"
