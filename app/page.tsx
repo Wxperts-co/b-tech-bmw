@@ -8,6 +8,7 @@ import BmwModelsSection from "@/components/home/BmwModelsSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ServiceAreaHomeSection from "@/components/home/ServiceAreaHomeSection";
 import FaqSection from "@/components/home/FaqSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import Footer from "@/components/common/Footer";
 import JsonLd from "@/components/common/JsonLd";
@@ -71,6 +72,7 @@ export default function Home() {
         <WhyChooseSection />
         <ServiceAreaHomeSection />
         <FaqSection />
+        <TestimonialsSection />
         <FinalCtaSection />
       </main>
       <Footer />
